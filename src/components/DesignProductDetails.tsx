@@ -22,19 +22,21 @@ function DesignProductDetails({ design }: DesignProductDetailsProps) {
 
   return (
     <main className="product-page">
-      <Container>
+      <Container className="product-container">
         <Link to="/designs" className="product-back-link">
           <ArrowLeft size={16} aria-hidden="true" /> All invitation designs
         </Link>
 
         <section className="product-layout" aria-labelledby="product-title">
-          <DesignProductGallery design={design} />
-
-          <div className="product-information">
+          <header className="product-heading">
             <p className="eyebrow">{design.theme}</p>
             <h1 id="product-title">{design.name}</h1>
             <p className="product-description">{design.description}</p>
+          </header>
 
+          <DesignProductGallery design={design} />
+
+          <div className="product-commerce">
             {design.palette && design.palette.length > 0 && (
               <div className="product-palette">
                 <h2>Color palette</h2>

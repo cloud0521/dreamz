@@ -45,14 +45,42 @@ export const invitationDesigns: InvitationDesign[] = [
     description:
       'A clean ivory wedding experience focused on elegant typography, generous spacing, and timeless simplicity.',
     theme: 'Classic Minimal',
-    previewImage: '/designs/timeless-ivory.png',
+    previewImage: '/designs/timeless-ivory-1.webp',
     galleryImages: [
       {
-        src: '/designs/timeless-ivory.png',
-        alt: 'Timeless Ivory invitation cover with gold botanical details',
+        src: '/designs/timeless-ivory-1.webp',
+        alt: 'Timeless Ivory wedding invitation cover with gold botanical details',
         label: 'Invitation cover',
-        width: 423,
-        height: 854,
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/timeless-ivory-2.webp',
+        alt: 'Timeless Ivory wedding date and invitation details',
+        label: 'Wedding details',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/timeless-ivory-3.webp',
+        alt: 'Timeless Ivory couple invitation section with a wedding portrait',
+        label: 'The invitation',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/timeless-ivory-4.webp',
+        alt: 'Timeless Ivory chapel venue and ceremony time',
+        label: 'Venue',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/timeless-ivory-5.webp',
+        alt: 'Timeless Ivory wedding countdown screen',
+        label: 'Countdown',
+        width: 454,
+        height: 855,
       },
     ],
     palette: [

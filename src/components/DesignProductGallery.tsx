@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
-import type { TouchEvent } from 'react'
-import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import type { DesignGalleryImage, InvitationDesign } from '../types/design'
 
 type DesignProductGalleryProps = { design: InvitationDesign }
@@ -8,121 +7,127 @@ type DesignProductGalleryProps = { design: InvitationDesign }
 function DesignProductGallery({ design }: DesignProductGalleryProps) {
   const images: DesignGalleryImage[] = design.galleryImages
   const [activeIndex, setActiveIndex] = useState(0)
-  const [isZoomed, setIsZoomed] = useState(false)
-  const touchStart = useRef<number | null>(null)
+  const [zoomedIndex, setZoomedIndex] = useState<number | null>(null)
+  const carouselRef = useRef<HTMLDivElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const activeImage = images[activeIndex]
 
-  const selectImage = (index: number) => {
-    setActiveIndex((index + images.length) % images.length)
-  }
-
-  const openZoom = () => {
-    setIsZoomed(true)
+  const openZoom = (index: number) => {
+    setZoomedIndex(index)
     requestAnimationFrame(() => dialogRef.current?.showModal())
   }
 
-  const closeZoom = () => {
-    dialogRef.current?.close()
-    setIsZoomed(false)
+  const closeZoom = () => dialogRef.current?.close()
+
+  const selectImage = (index: number) => {
+    setActiveIndex(index)
+    const slide = carouselRef.current?.children[index] as HTMLElement | undefined
+    slide?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
   }
 
-  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    const start = touchStart.current
-    const end = event.changedTouches[0]?.clientX
-    touchStart.current = null
-    if (start === null || end === undefined || images.length < 2) return
-    const distance = start - end
-    if (Math.abs(distance) > 42) {
-      event.preventDefault()
-      selectImage(activeIndex + (distance > 0 ? 1 : -1))
-    }
+  const updateActiveImage = () => {
+    const carousel = carouselRef.current
+    if (!carousel || !carousel.clientWidth) return
+    const carouselCenter = carousel.getBoundingClientRect().left + carousel.clientWidth / 2
+    let closestIndex = 0
+    let closestDistance = Number.POSITIVE_INFINITY
+
+    Array.from(carousel.children).forEach((slide, index) => {
+      const bounds = slide.getBoundingClientRect()
+      const distance = Math.abs(bounds.left + bounds.width / 2 - carouselCenter)
+      if (distance < closestDistance) {
+        closestDistance = distance
+        closestIndex = index
+      }
+    })
+
+    setActiveIndex(closestIndex)
   }
+
+  const renderPreview = (image: DesignGalleryImage, index: number, className = '') => (
+    <button
+      key={image.src}
+      className={`product-gallery-preview ${className}`.trim()}
+      type="button"
+      onClick={() => openZoom(index)}
+      aria-label={`Enlarge ${image.label.toLowerCase()} preview`}
+    >
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        fetchPriority={index === 0 ? 'high' : 'auto'}
+        loading={index === 0 ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+      <span>{image.label}</span>
+    </button>
+  )
 
   return (
-    <div className="product-gallery" role="group" aria-label={`${design.name} image gallery`}>
-      <div
-        className={`product-gallery-stage${activeImage ? '' : ' product-gallery-stage-empty'}`}
-        onTouchStart={(event) => { touchStart.current = event.changedTouches[0]?.clientX ?? null }}
-        onTouchEnd={handleTouchEnd}
-      >
-        {activeImage ? (
-          <>
-            <button
-              className="product-gallery-image-button"
-              type="button"
-              onClick={openZoom}
-              aria-label={`Enlarge ${activeImage.label.toLowerCase()} preview`}
-            >
-              <img
-                key={activeImage.src}
-                src={activeImage.src}
-                alt={activeImage.alt}
-                width={activeImage.width}
-                height={activeImage.height}
-                fetchPriority="high"
-                decoding="async"
+    <div className="product-gallery" role="group" aria-label={`${design.name} invitation previews`}>
+      {images.length === 2 ? (
+        <div className="product-gallery-stage product-gallery-pair">
+          {images.map((image, index) => renderPreview(image, index))}
+        </div>
+      ) : images.length > 2 ? (
+        <>
+          <div
+            className="product-gallery-stage product-gallery-carousel"
+            ref={carouselRef}
+            onScroll={updateActiveImage}
+            role="group"
+            aria-label="Swipe through invitation previews"
+          >
+            {images.map((image, index) => renderPreview(image, index, 'product-gallery-slide'))}
+          </div>
+          <div className="product-gallery-pagination" role="group" aria-label="Choose a preview">
+            {images.map((image, index) => (
+              <button
+                key={image.src}
+                type="button"
+                className="product-gallery-page-dot"
+                aria-label={`Show ${image.label.toLowerCase()} preview`}
+                aria-pressed={activeIndex === index}
+                onClick={() => selectImage(index)}
               />
-            </button>
-            <span className="product-gallery-label" aria-live="polite">{activeImage.label}</span>
-            {images.length > 1 && (
-              <div className="product-gallery-arrows" aria-label="Gallery controls">
-                <button type="button" onClick={() => selectImage(activeIndex - 1)} aria-label="Previous preview">
-                  <ArrowLeft size={18} aria-hidden="true" />
-                </button>
-                <button type="button" onClick={() => selectImage(activeIndex + 1)} aria-label="Next preview">
-                  <ArrowRight size={18} aria-hidden="true" />
-                </button>
-              </div>
-            )}
-            <button className="product-gallery-expand" type="button" onClick={openZoom} aria-label="View larger preview">
-              <Expand size={16} aria-hidden="true" />
-            </button>
-          </>
-        ) : (
+            ))}
+          </div>
+        </>
+      ) : images.length === 1 ? (
+        <div className="product-gallery-stage product-gallery-single">
+          {renderPreview(images[0], 0)}
+        </div>
+      ) : (
+        <div className="product-gallery-stage product-gallery-stage-empty">
           <div className="product-preview-coming-soon">
             <span className="eyebrow">{design.theme}</span>
             <p>{design.name}</p>
             <span>Preview coming soon</span>
           </div>
-        )}
-      </div>
-
-      {images.length > 1 && (
-        <div className="product-gallery-thumbnails" role="group" aria-label="Choose an invitation preview">
-          {images.map((image, index) => (
-            <button
-              key={image.src}
-              className="product-gallery-thumbnail"
-              type="button"
-              aria-label={`Show ${image.label.toLowerCase()} preview`}
-              aria-pressed={activeIndex === index}
-              onClick={() => selectImage(index)}
-            >
-              <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" />
-              <span>{image.label}</span>
-            </button>
-          ))}
         </div>
       )}
 
-      {activeImage && (
+      {zoomedIndex !== null && images[zoomedIndex] && (
         <dialog
           ref={dialogRef}
           className="product-gallery-dialog"
           aria-label={`${design.name} enlarged preview`}
-          onClose={() => setIsZoomed(false)}
+          onClose={() => setZoomedIndex(null)}
           onClick={(event) => { if (event.target === dialogRef.current) closeZoom() }}
         >
-          {isZoomed && (
-            <div className="product-gallery-dialog-content">
-              <button type="button" className="product-gallery-dialog-close" onClick={closeZoom} aria-label="Close enlarged preview">
-                <X size={20} aria-hidden="true" />
-              </button>
-              <img src={activeImage.src} alt={activeImage.alt} width={activeImage.width} height={activeImage.height} />
-              <p>{activeImage.label}</p>
-            </div>
-          )}
+          <div className="product-gallery-dialog-content">
+            <button type="button" className="product-gallery-dialog-close" onClick={closeZoom} aria-label="Close enlarged preview">
+              <X size={20} aria-hidden="true" />
+            </button>
+            <img
+              src={images[zoomedIndex].src}
+              alt={images[zoomedIndex].alt}
+              width={images[zoomedIndex].width}
+              height={images[zoomedIndex].height}
+            />
+            <p>{images[zoomedIndex].label}</p>
+          </div>
         </dialog>
       )}
     </div>
