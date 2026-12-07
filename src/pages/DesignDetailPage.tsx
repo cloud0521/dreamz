@@ -8,7 +8,7 @@ export const meta: MetaFunction = ({ params }) => {
   const titles: Record<string, string> = {
     'burgundy-romance': 'Burgundy Romance Wedding Invitation | DreamZ',
     'timeless-ivory': 'Timeless Ivory Wedding Invitation | DreamZ',
-    'sage-garden': 'Sage Garden Wedding Invitation | DreamZ',
+    'sage-garden': 'Sage Green & Gold Wedding Invitation | DreamZ',
   }
 
   const descriptions: Record<string, string> = {
@@ -17,7 +17,7 @@ export const meta: MetaFunction = ({ params }) => {
     'timeless-ivory':
       'Explore the Timeless Ivory digital wedding invitation by DreamZ, a minimal, classic, and refined wedding experience.',
     'sage-garden':
-      'Explore the Sage Garden digital wedding invitation by DreamZ, a soft, natural, and garden-inspired wedding experience.',
+      'Explore the Sage Green & Gold digital wedding invitation by DreamZ, featuring rich emerald, soft sage, and elegant botanical details.',
   }
 
   const title = titles[params.slug ?? ''] ?? 'Wedding Invitation Design | DreamZ'
