@@ -12,21 +12,21 @@ import FinalCTASection from '../sections/FinalCTASection'
 export const meta: MetaFunction = () => {
   return [
     {
-      title: 'DreamZ | Digital Wedding Invitations Philippines',
+      title: 'DreamZ | Digital Wedding Experiences, Made Personal',
     },
     {
       name: 'description',
       content:
-        'DreamZ creates elegant digital wedding invitations with RSVP tracking, countdowns, galleries, music, maps, and more.',
+        'DreamZ creates personalized digital wedding experiences for couples in the Philippines, with RSVP, venue details, music, countdowns, and galleries.',
     },
     {
       property: 'og:title',
-      content: 'DreamZ | Digital Wedding Invitations Philippines',
+      content: 'DreamZ | Digital Wedding Experiences, Made Personal',
     },
     {
       property: 'og:description',
       content:
-        'DreamZ creates elegant digital wedding invitations with RSVP tracking, countdowns, galleries, music, maps, and more.',
+        'DreamZ creates personalized digital wedding experiences for couples in the Philippines, with RSVP, venue details, music, countdowns, and galleries.',
     },
     {
       property: 'og:type',
@@ -54,12 +54,12 @@ export const meta: MetaFunction = () => {
     },
     {
       name: 'twitter:title',
-      content: 'DreamZ | Digital Wedding Invitations Philippines',
+      content: 'DreamZ | Digital Wedding Experiences, Made Personal',
     },
     {
       name: 'twitter:description',
       content:
-        'DreamZ creates elegant digital wedding invitations with RSVP tracking, countdowns, galleries, music, maps, and more.',
+        'DreamZ creates personalized digital wedding experiences for couples in the Philippines, with RSVP, venue details, music, countdowns, and galleries.',
     },
     {
       name: 'twitter:image',
@@ -76,26 +76,35 @@ export const links: LinksFunction = () => [
 ]
 
 function HomePage() {
-  const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'DreamZ',
-  url: 'https://www.dreamzinvites.asia/',
-  logo: 'https://www.dreamzinvites.asia/og-dreamz.jpg',
-  sameAs: [
-    'https://www.facebook.com/dreamzinvitationsph',
-  ],
-  description:
-    'DreamZ creates elegant digital wedding invitations with RSVP tracking, countdowns, galleries, music, maps, and personalized wedding experiences.',
-}
+  const siteSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://www.dreamzinvites.asia/#organization',
+        name: 'DreamZ',
+        url: 'https://www.dreamzinvites.asia/',
+        logo: 'https://www.dreamzinvites.asia/dreamz.png',
+        sameAs: ['https://www.facebook.com/dreamzinvitationsph'],
+        description:
+          'DreamZ creates personalized digital wedding invitations with RSVP tracking and wedding details for couples in the Philippines.',
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://www.dreamzinvites.asia/#website',
+        name: 'DreamZ',
+        url: 'https://www.dreamzinvites.asia/',
+        publisher: { '@id': 'https://www.dreamzinvites.asia/#organization' },
+        inLanguage: 'en-PH',
+      },
+    ],
+  }
   return (
     <>
-    <script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify(organizationSchema),
-  }}
-/>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
+      />
       <main>
         <HeroSection />
         <DesignShowcaseSection />

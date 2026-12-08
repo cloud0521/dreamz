@@ -68,8 +68,24 @@ export const links: LinksFunction = () => [
 ]
 
 function DigitalWeddingInvitationsPage() {
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Personalized digital wedding invitations',
+    serviceType: 'Digital wedding invitation design and creation',
+    description:
+      'Personalized online wedding invitations with RSVP tracking, photos, music, countdowns, venue details, and maps.',
+    provider: { '@id': 'https://www.dreamzinvites.asia/#organization' },
+    areaServed: { '@type': 'Country', name: 'Philippines' },
+    url: 'https://www.dreamzinvites.asia/digital-wedding-invitations',
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
      
 
       <main className="py-12 sm:py-20 lg:py-24">
@@ -81,7 +97,7 @@ function DigitalWeddingInvitationsPage() {
               </p>
 
               <h1 className="mt-4 font-display text-[2.6rem] font-medium leading-[1.05] text-dreamz-charcoal sm:text-6xl">
-                A Wedding Invitation Your Guests Can Experience.
+                Personalized Digital Wedding Invitations for Your Story.
               </h1>
 
               <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-dreamz-muted">

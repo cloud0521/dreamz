@@ -137,7 +137,7 @@ function FAQPage() {
             </p>
 
             <h1 className="mt-4 font-display text-[2.6rem] font-medium leading-[1.05] text-dreamz-charcoal sm:text-6xl">
-              Everything You Need to Know.
+                Digital Wedding Invitation Questions, Answered.
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-dreamz-muted">

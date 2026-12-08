@@ -82,7 +82,7 @@ function WeddingRSVPPage() {
               </p>
 
               <h1 className="mt-4 font-display text-[2.6rem] font-medium leading-[1.05] text-dreamz-charcoal sm:text-6xl">
-                Make Guest Responses Easier to Manage.
+                Online Wedding RSVP, Made Easier to Manage.
               </h1>
 
               <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-dreamz-muted">

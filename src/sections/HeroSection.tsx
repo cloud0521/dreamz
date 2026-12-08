@@ -8,7 +8,7 @@ function HeroSection() {
     <section className="landing-hero">
       <Container className="landing-hero-inner">
         <div className="landing-hero-copy">
-          <h1>Your wedding,<br /><em>beautifully yours.</em></h1>
+          <h1>Wedding invitations,<br /><em>beautifully yours.</em></h1>
           <p className="landing-hero-description">
             A digital invitation shaped around your story and made lovely to open, share, and remember.
           </p>

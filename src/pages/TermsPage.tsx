@@ -6,6 +6,16 @@ import { businessInfo } from '../config/business'
 export const meta: MetaFunction = () => [
   { title: 'Terms of Service | DreamZ' },
   { name: 'description', content: 'Terms governing DreamZ personalized digital wedding invitation services.' },
+  { property: 'og:title', content: 'Terms of Service | DreamZ' },
+  { property: 'og:description', content: 'Terms governing DreamZ personalized digital wedding invitation services.' },
+  { property: 'og:type', content: 'website' },
+  { property: 'og:site_name', content: 'DreamZ' },
+  { property: 'og:url', content: 'https://www.dreamzinvites.asia/terms' },
+  { property: 'og:image', content: 'https://www.dreamzinvites.asia/og-dreamz.jpg' },
+  { name: 'twitter:card', content: 'summary_large_image' },
+  { name: 'twitter:title', content: 'Terms of Service | DreamZ' },
+  { name: 'twitter:description', content: 'Terms governing DreamZ personalized digital wedding invitation services.' },
+  { name: 'twitter:image', content: 'https://www.dreamzinvites.asia/og-dreamz.jpg' },
 ]
 
 export const links: LinksFunction = () => [{ rel: 'canonical', href: 'https://www.dreamzinvites.asia/terms' }]

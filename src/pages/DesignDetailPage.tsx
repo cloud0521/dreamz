@@ -5,24 +5,18 @@ import DesignProductDetails from '../components/DesignProductDetails'
 import { invitationDesigns } from '../data/designs'
 
 export const meta: MetaFunction = ({ params }) => {
-  const titles: Record<string, string> = {
-    'burgundy-romance': 'Burgundy Romance Wedding Invitation | DreamZ',
-    'timeless-ivory': 'Timeless Ivory Wedding Invitation | DreamZ',
-    'sage-garden': 'Sage Green & Gold Wedding Invitation | DreamZ',
+  const design = invitationDesigns.find((item) => item.slug === params.slug)
+
+  if (!design) {
+    return [
+      { title: 'Design Not Found | DreamZ' },
+      { name: 'robots', content: 'noindex, nofollow' },
+    ]
   }
 
-  const descriptions: Record<string, string> = {
-    'burgundy-romance':
-      'Explore the Burgundy Romance digital wedding invitation by DreamZ, a romantic and richly elegant wedding experience.',
-    'timeless-ivory':
-      'Explore the Timeless Ivory digital wedding invitation by DreamZ, a minimal, classic, and refined wedding experience.',
-    'sage-garden':
-      'Explore the Sage Green & Gold digital wedding invitation by DreamZ, featuring rich emerald, soft sage, and elegant botanical details.',
-  }
-
-  const title = titles[params.slug ?? ''] ?? 'Wedding Invitation Design | DreamZ'
-  const description = descriptions[params.slug ?? ''] ?? 'Explore an elegant digital wedding invitation design by DreamZ.'
-  const url = `https://www.dreamzinvites.asia/designs/${params.slug}`
+  const title = design.seoTitle
+  const description = design.seoDescription
+  const url = `https://www.dreamzinvites.asia/designs/${design.slug}`
 
   return [
     { title },

@@ -24,7 +24,7 @@ export const meta: MetaFunction = () => {
     {
       name: 'description',
       content:
-        'See DreamZ digital wedding invitation pricing and what is included in the personalized wedding experience.',
+        'DreamZ digital wedding invitation pricing in the Philippines starts at ₱1,000. See what the personalized experience includes before requesting your free preview.',
     },
     {
       property: 'og:title',
@@ -33,7 +33,7 @@ export const meta: MetaFunction = () => {
     {
       property: 'og:description',
       content:
-        'See DreamZ digital wedding invitation pricing and what is included in the personalized wedding experience.',
+        'DreamZ digital wedding invitation pricing in the Philippines starts at ₱1,000. See what the personalized experience includes before requesting your free preview.',
     },
     {
       property: 'og:type',
@@ -66,7 +66,7 @@ export const meta: MetaFunction = () => {
     {
       name: 'twitter:description',
       content:
-        'See DreamZ digital wedding invitation pricing and what is included in the personalized wedding experience.',
+        'DreamZ digital wedding invitation pricing in the Philippines starts at ₱1,000. See what the personalized experience includes before requesting your free preview.',
     },
     {
       name: 'twitter:image',
@@ -93,7 +93,7 @@ function PricingPage() {
             </p>
 
             <h1 className="mt-4 font-display text-[2.6rem] font-medium leading-[1.05] text-dreamz-charcoal sm:text-6xl">
-              One Elegant Experience.
+              Digital Wedding Invitation Pricing.
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-dreamz-muted">

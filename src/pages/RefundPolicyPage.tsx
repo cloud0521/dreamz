@@ -6,6 +6,16 @@ import { businessInfo } from '../config/business'
 export const meta: MetaFunction = () => [
   { title: 'Refund & Cancellation Policy | DreamZ' },
   { name: 'description', content: 'How cancellations, service concerns, and refunds are handled for DreamZ personalized digital wedding invitations.' },
+  { property: 'og:title', content: 'Refund & Cancellation Policy | DreamZ' },
+  { property: 'og:description', content: 'How cancellations, service concerns, and refunds are handled for DreamZ personalized digital wedding invitations.' },
+  { property: 'og:type', content: 'website' },
+  { property: 'og:site_name', content: 'DreamZ' },
+  { property: 'og:url', content: 'https://www.dreamzinvites.asia/refund-policy' },
+  { property: 'og:image', content: 'https://www.dreamzinvites.asia/og-dreamz.jpg' },
+  { name: 'twitter:card', content: 'summary_large_image' },
+  { name: 'twitter:title', content: 'Refund & Cancellation Policy | DreamZ' },
+  { name: 'twitter:description', content: 'How cancellations, service concerns, and refunds are handled for DreamZ personalized digital wedding invitations.' },
+  { name: 'twitter:image', content: 'https://www.dreamzinvites.asia/og-dreamz.jpg' },
 ]
 
 export const links: LinksFunction = () => [{ rel: 'canonical', href: 'https://www.dreamzinvites.asia/refund-policy' }]

@@ -79,7 +79,7 @@ function DesignsPage() {
         <Container>
           <div className="collection-page-heading">
             <p className="eyebrow">DreamZ collection</p>
-            <h1>Find your perfect invitation.</h1>
+            <h1>Explore Digital Wedding Invitation Designs.</h1>
             <p>Beautiful designs for your unforgettable day.</p>
           </div>
           <div className="design-grid">
