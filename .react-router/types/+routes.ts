@@ -28,6 +28,15 @@ type Pages = {
   "/wedding-rsvp": {
     params: {};
   };
+  "/guides": {
+    params: {};
+  };
+  "/guides/online-wedding-invitation-checklist": {
+    params: {};
+  };
+  "/guides/filipino-wedding-invitation-wording": {
+    params: {};
+  };
   "/pricing": {
     params: {};
   };
@@ -56,11 +65,11 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/designs" | "/designs/:slug" | "/digital-wedding-invitations" | "/wedding-rsvp" | "/pricing" | "/faq" | "/contact" | "/terms" | "/refund-policy" | "/privacy" | "/*";
+    page: "/" | "/designs" | "/designs/:slug" | "/digital-wedding-invitations" | "/wedding-rsvp" | "/guides" | "/guides/online-wedding-invitation-checklist" | "/guides/filipino-wedding-invitation-wording" | "/pricing" | "/faq" | "/contact" | "/terms" | "/refund-policy" | "/privacy" | "/*";
   };
   "layouts/RootLayout.tsx": {
     id: "layouts/RootLayout";
-    page: "/" | "/designs" | "/designs/:slug" | "/digital-wedding-invitations" | "/wedding-rsvp" | "/pricing" | "/faq" | "/contact" | "/terms" | "/refund-policy" | "/privacy" | "/*";
+    page: "/" | "/designs" | "/designs/:slug" | "/digital-wedding-invitations" | "/wedding-rsvp" | "/guides" | "/guides/online-wedding-invitation-checklist" | "/guides/filipino-wedding-invitation-wording" | "/pricing" | "/faq" | "/contact" | "/terms" | "/refund-policy" | "/privacy" | "/*";
   };
   "pages/HomePage.tsx": {
     id: "pages/HomePage";
@@ -81,6 +90,18 @@ type RouteFiles = {
   "pages/WeddingRSVPPage.tsx": {
     id: "pages/WeddingRSVPPage";
     page: "/wedding-rsvp";
+  };
+  "pages/WeddingGuidesPage.tsx": {
+    id: "pages/WeddingGuidesPage";
+    page: "/guides";
+  };
+  "pages/OnlineWeddingInvitationChecklistPage.tsx": {
+    id: "pages/OnlineWeddingInvitationChecklistPage";
+    page: "/guides/online-wedding-invitation-checklist";
+  };
+  "pages/FilipinoWeddingInvitationWordingPage.tsx": {
+    id: "pages/FilipinoWeddingInvitationWordingPage";
+    page: "/guides/filipino-wedding-invitation-wording";
   };
   "pages/PricingPage.tsx": {
     id: "pages/PricingPage";
@@ -120,6 +141,9 @@ type RouteModules = {
   "pages/DesignDetailPage": typeof import("./src/pages/DesignDetailPage.tsx");
   "pages/DigitalWeddingInvitationsPage": typeof import("./src/pages/DigitalWeddingInvitationsPage.tsx");
   "pages/WeddingRSVPPage": typeof import("./src/pages/WeddingRSVPPage.tsx");
+  "pages/WeddingGuidesPage": typeof import("./src/pages/WeddingGuidesPage.tsx");
+  "pages/OnlineWeddingInvitationChecklistPage": typeof import("./src/pages/OnlineWeddingInvitationChecklistPage.tsx");
+  "pages/FilipinoWeddingInvitationWordingPage": typeof import("./src/pages/FilipinoWeddingInvitationWordingPage.tsx");
   "pages/PricingPage": typeof import("./src/pages/PricingPage.tsx");
   "pages/FAQPage": typeof import("./src/pages/FAQPage.tsx");
   "pages/ContactPage": typeof import("./src/pages/ContactPage.tsx");

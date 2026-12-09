@@ -7,21 +7,21 @@ import { invitationDesigns } from '../data/designs'
 export const meta: MetaFunction = () => {
   return [
     {
-      title: 'Wedding Invitation Designs | DreamZ',
+      title: 'Digital Wedding Invitation Designs | DreamZ Philippines',
     },
     {
       name: 'description',
       content:
-        'Explore elegant DreamZ digital wedding invitation designs and find a style that fits your wedding story.',
+        'Explore elegant digital wedding invitation designs from DreamZ, personalized for couples planning a wedding in the Philippines.',
     },
     {
       property: 'og:title',
-      content: 'Wedding Invitation Designs | DreamZ',
+      content: 'Digital Wedding Invitation Designs | DreamZ Philippines',
     },
     {
       property: 'og:description',
       content:
-        'Explore elegant DreamZ digital wedding invitation designs and find a style that fits your wedding story.',
+        'Explore elegant digital wedding invitation designs from DreamZ, personalized for couples planning a wedding in the Philippines.',
     },
     {
       property: 'og:type',
@@ -49,12 +49,12 @@ export const meta: MetaFunction = () => {
     },
     {
       name: 'twitter:title',
-      content: 'Wedding Invitation Designs | DreamZ',
+      content: 'Digital Wedding Invitation Designs | DreamZ Philippines',
     },
     {
       name: 'twitter:description',
       content:
-        'Explore elegant DreamZ digital wedding invitation designs and find a style that fits your wedding story.',
+        'Explore elegant digital wedding invitation designs from DreamZ, personalized for couples planning a wedding in the Philippines.',
     },
     {
       name: 'twitter:image',
@@ -80,7 +80,7 @@ function DesignsPage() {
           <div className="collection-page-heading">
             <p className="eyebrow">DreamZ collection</p>
             <h1>Explore Digital Wedding Invitation Designs.</h1>
-            <p>Beautiful designs for your unforgettable day.</p>
+            <p>Thoughtfully personalized designs for weddings across the Philippines.</p>
           </div>
           <div className="design-grid">
             {invitationDesigns.map((design) => (

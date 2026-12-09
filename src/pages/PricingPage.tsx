@@ -19,7 +19,7 @@ const inclusions = [
 export const meta: MetaFunction = () => {
   return [
     {
-      title: 'Digital Wedding Invitation Pricing | DreamZ',
+      title: 'Wedding Invitation Pricing in the Philippines | DreamZ',
     },
     {
       name: 'description',
@@ -28,7 +28,7 @@ export const meta: MetaFunction = () => {
     },
     {
       property: 'og:title',
-      content: 'Digital Wedding Invitation Pricing | DreamZ',
+      content: 'Wedding Invitation Pricing in the Philippines | DreamZ',
     },
     {
       property: 'og:description',
@@ -61,7 +61,7 @@ export const meta: MetaFunction = () => {
     },
     {
       name: 'twitter:title',
-      content: 'Digital Wedding Invitation Pricing | DreamZ',
+      content: 'Wedding Invitation Pricing in the Philippines | DreamZ',
     },
     {
       name: 'twitter:description',
@@ -93,7 +93,7 @@ function PricingPage() {
             </p>
 
             <h1 className="mt-4 font-display text-[2.6rem] font-medium leading-[1.05] text-dreamz-charcoal sm:text-6xl">
-              Digital Wedding Invitation Pricing.
+              Digital Wedding Invitation Pricing in the Philippines.
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-dreamz-muted">

@@ -12,21 +12,21 @@ import FinalCTASection from '../sections/FinalCTASection'
 export const meta: MetaFunction = () => {
   return [
     {
-      title: 'DreamZ | Digital Wedding Experiences, Made Personal',
+      title: 'Digital Wedding Invitations in the Philippines | DreamZ',
     },
     {
       name: 'description',
       content:
-        'DreamZ creates personalized digital wedding experiences for couples in the Philippines, with RSVP, venue details, music, countdowns, and galleries.',
+        'DreamZ creates custom online wedding invitations for couples across the Philippines, with RSVP, venue maps, photos, music, and a free personalized preview.',
     },
     {
       property: 'og:title',
-      content: 'DreamZ | Digital Wedding Experiences, Made Personal',
+      content: 'Digital Wedding Invitations in the Philippines | DreamZ',
     },
     {
       property: 'og:description',
       content:
-        'DreamZ creates personalized digital wedding experiences for couples in the Philippines, with RSVP, venue details, music, countdowns, and galleries.',
+        'DreamZ creates custom online wedding invitations for couples across the Philippines, with RSVP, venue maps, photos, music, and a free personalized preview.',
     },
     {
       property: 'og:type',
@@ -54,12 +54,12 @@ export const meta: MetaFunction = () => {
     },
     {
       name: 'twitter:title',
-      content: 'DreamZ | Digital Wedding Experiences, Made Personal',
+      content: 'Digital Wedding Invitations in the Philippines | DreamZ',
     },
     {
       name: 'twitter:description',
       content:
-        'DreamZ creates personalized digital wedding experiences for couples in the Philippines, with RSVP, venue details, music, countdowns, and galleries.',
+        'DreamZ creates custom online wedding invitations for couples across the Philippines, with RSVP, venue maps, photos, music, and a free personalized preview.',
     },
     {
       name: 'twitter:image',
@@ -87,7 +87,7 @@ function HomePage() {
         logo: 'https://www.dreamzinvites.asia/dreamz.png',
         sameAs: ['https://www.facebook.com/dreamzinvitationsph'],
         description:
-          'DreamZ creates personalized digital wedding invitations with RSVP tracking and wedding details for couples in the Philippines.',
+          'DreamZ creates custom digital wedding invitations with RSVP and wedding details for couples across the Philippines.',
       },
       {
         '@type': 'WebSite',

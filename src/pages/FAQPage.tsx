@@ -59,21 +59,21 @@ const faqs = [
 export const meta: MetaFunction = () => {
   return [
     {
-      title: 'Digital Wedding Invitation FAQ | DreamZ',
+      title: 'Digital Wedding Invitation FAQ | DreamZ Philippines',
     },
     {
       name: 'description',
       content:
-        'Find answers about DreamZ digital wedding invitations, RSVP tracking, personalization, music, wedding details, and free previews.',
+        'Find answers about digital wedding invitations in the Philippines, including RSVP, personalization, pricing, wedding details, and free previews.',
     },
     {
       property: 'og:title',
-      content: 'Digital Wedding Invitation FAQ | DreamZ',
+      content: 'Digital Wedding Invitation FAQ | DreamZ Philippines',
     },
     {
       property: 'og:description',
       content:
-        'Find answers about DreamZ digital wedding invitations, RSVP tracking, personalization, music, wedding details, and free previews.',
+        'Find answers about digital wedding invitations in the Philippines, including RSVP, personalization, pricing, wedding details, and free previews.',
     },
     {
       property: 'og:type',
@@ -101,12 +101,12 @@ export const meta: MetaFunction = () => {
     },
     {
       name: 'twitter:title',
-      content: 'Digital Wedding Invitation FAQ | DreamZ',
+      content: 'Digital Wedding Invitation FAQ | DreamZ Philippines',
     },
     {
       name: 'twitter:description',
       content:
-        'Find answers about DreamZ digital wedding invitations, RSVP tracking, personalization, music, wedding details, and free previews.',
+        'Find answers about digital wedding invitations in the Philippines, including RSVP, personalization, pricing, wedding details, and free previews.',
     },
     {
       name: 'twitter:image',

@@ -22,6 +22,16 @@ export default [
       'pages/WeddingRSVPPage.tsx',
     ),
 
+    route('guides', 'pages/WeddingGuidesPage.tsx'),
+    route(
+      'guides/online-wedding-invitation-checklist',
+      'pages/OnlineWeddingInvitationChecklistPage.tsx',
+    ),
+    route(
+      'guides/filipino-wedding-invitation-wording',
+      'pages/FilipinoWeddingInvitationWordingPage.tsx',
+    ),
+
     route('pricing', 'pages/PricingPage.tsx'),
     route('faq', 'pages/FAQPage.tsx'),
     route('contact', 'pages/ContactPage.tsx'),

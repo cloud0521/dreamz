@@ -26,7 +26,7 @@ export const links: LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-PH">
       <head>
         <meta charSet="utf-8" />
         <meta

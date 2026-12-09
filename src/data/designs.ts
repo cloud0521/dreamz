@@ -150,4 +150,82 @@ export const invitationDesigns: InvitationDesign[] = [
     seoDescription:
       'Explore the Sage Green & Gold digital wedding invitation by DreamZ, featuring rich emerald, soft sage, and elegant botanical details.',
   },
+  {
+    id: 'midnight-elegance',
+    name: 'Midnight Elegance',
+    slug: 'midnight-elegance',
+    shortDescription: 'Dramatic midnight navy, warm ivory, and golden florals.',
+    description:
+      'A romantic navy wedding experience with golden botanical details, warm ivory invitation panels, and rich floral accents.',
+    theme: 'Midnight Romance',
+    previewImage: '/designs/midnight-elegance/s2.webp',
+    galleryImages: [
+      {
+        src: '/designs/midnight-elegance/s1.webp',
+        alt: 'Midnight Elegance opening screen with a moon, gold rings, and botanical details',
+        label: 'Opening',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/midnight-elegance/s2.webp',
+        alt: 'Midnight navy wedding invitation for Eve and Ray with gold and floral details',
+        label: 'Invitation',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/midnight-elegance/s3.webp',
+        alt: 'Warm ivory RSVP form framed with gold and floral accents',
+        label: 'RSVP',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/midnight-elegance/s4.webp',
+        alt: 'Midnight Elegance wedding countdown and love story introduction',
+        label: 'Countdown',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/midnight-elegance/s5.webp',
+        alt: 'Eve and Ray love story with wedding photographs',
+        label: 'Love story',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/midnight-elegance/s6.webp',
+        alt: 'Midnight navy wedding photo album preview',
+        label: 'Photo album',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/midnight-elegance/s7.webp',
+        alt: 'Wedding ceremony and reception details in a navy and gold design',
+        label: 'Wedding day',
+        width: 454,
+        height: 855,
+      },
+      {
+        src: '/designs/midnight-elegance/s8.webp',
+        alt: 'Wedding attire guide with navy, blue, and champagne color swatches',
+        label: 'Attire guide',
+        width: 454,
+        height: 855,
+      },
+    ],
+    palette: [
+      { name: 'Midnight navy', value: '#06172D' },
+      { name: 'Warm ivory', value: '#F4EBD8' },
+      { name: 'Antique gold', value: '#C8A34D' },
+      { name: 'Plum floral', value: '#57243F' },
+    ],
+    liveDemoUrl: 'https://midnight-elegance.vercel.app/',
+    seoTitle: 'Midnight Elegance Wedding Invitation | DreamZ Philippines',
+    seoDescription:
+      'Explore Midnight Elegance, a digital wedding invitation with midnight navy, warm ivory, golden botanical details, RSVP, photo album, and wedding day information.',
+  },
 ]
