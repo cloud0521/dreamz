@@ -1,0 +1,172 @@
+.love-story {
+  --story-emerald: #102d20;
+  --story-gold: #e5cf98;
+  --story-ivory: #f5f1e7;
+  isolation: isolate;
+  width: min(calc(100% + 48px), 1040px);
+  overflow: hidden;
+  scroll-margin-top: 16px;
+}
+
+.love-story-photo {
+  height: clamp(255px, 45svh, 440px);
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.love-story-photo-reveal,
+.love-story-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.love-story-photo img {
+  object-fit: cover;
+  object-position: 46% 34%;
+  transform-origin: 46% 34%;
+}
+
+.love-story-panel {
+  --story-curve-height: clamp(68px, 18vw, 106px);
+  position: relative;
+  margin-top: -7px;
+  padding: 14px 0 calc(90px + env(safe-area-inset-bottom, 0px));
+  background: var(--story-emerald);
+  color: var(--story-ivory);
+  text-align: center;
+}
+
+.love-story-panel::before {
+  position: absolute;
+  inset: 0;
+  background: var(--story-silk) center / cover no-repeat;
+  opacity: 0.11;
+  mask-image: linear-gradient(transparent, black 80px);
+  pointer-events: none;
+  content: "";
+}
+
+.love-story-curve {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: var(--story-curve-height);
+  pointer-events: none;
+}
+
+.love-story-curve-fill {
+  fill: var(--story-emerald);
+}
+
+.love-story-curve-edge,
+.love-story-curve-detail {
+  fill: none;
+  stroke: #d8b776;
+}
+
+.love-story-curve-edge {
+  stroke-width: 2px;
+}
+
+.love-story-curve-detail {
+  stroke-width: 0.85px;
+  opacity: 0.68;
+}
+
+.love-story-branch {
+  position: absolute;
+  top: calc(var(--story-curve-height) * -0.84);
+  right: -4px;
+  width: clamp(89px, 29vw, 160px);
+  height: auto;
+  pointer-events: none;
+}
+
+.love-story-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(87%, 530px);
+  margin-inline: auto;
+}
+
+.love-story h2 {
+  margin: 0;
+  color: var(--story-gold);
+  font: clamp(46px, 13vw, 70px) / 1.1 "Allura", cursive;
+}
+
+.love-story h2 span {
+  display: block;
+  margin-bottom: 2px;
+  font: 500 clamp(16px, 4.5vw, 20px) / 1.4 var(--serif);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.love-story-divider,
+.love-story-ornament {
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+.love-story-divider {
+  width: clamp(110px, 34vw, 145px);
+  margin: 8px 0 18px;
+}
+
+.love-story-subtitle {
+  margin: 0 0 12px;
+  color: var(--story-gold);
+  font: italic 15px / 1.5 var(--serif);
+  text-wrap: balance;
+}
+
+.love-story-description {
+  max-width: 465px;
+  margin: 0;
+  font: clamp(15px, 4vw, 17px) / 1.7 var(--serif);
+}
+
+.love-story-signature {
+  margin: 16px 0 0;
+  color: var(--story-gold);
+  font: 30px / 1.2 "Allura", cursive;
+}
+
+.love-story-ornament {
+  width: clamp(130px, 44vw, 190px);
+  margin-top: 22px;
+}
+
+@media (max-width: 800px) {
+  .love-story {
+    width: calc(100% + 28px);
+    scroll-margin-top: 0;
+  }
+}
+
+@media (max-width: 450px) {
+  .love-story {
+    width: calc(100% + 20px);
+  }
+}
+
+@media (min-width: 801px) {
+  .love-story {
+    width: min(80%, 1040px);
+  }
+
+  .love-story-photo {
+    height: clamp(360px, 49svh, 530px);
+  }
+
+  .love-story-panel {
+    padding-top: 20px;
+  }
+}
+

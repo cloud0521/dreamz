@@ -1,5 +1,5 @@
 import Container from '../components/Container'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import type { LinksFunction, MetaFunction } from 'react-router'
 
 export const meta: MetaFunction = () => {

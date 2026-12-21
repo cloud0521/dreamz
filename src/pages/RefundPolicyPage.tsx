@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import type { LinksFunction, MetaFunction } from 'react-router'
 import { PolicyPageLayout, PolicySection } from '../components/PolicyPageLayout'
 import { businessInfo } from '../config/business'

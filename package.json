@@ -2,23 +2,33 @@
   "name": "dreamz",
   "private": true,
   "version": "0.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && react-router build",
+    "build": "tsc -b && react-router build && npm run verify:invitations",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "test": "node --test tests/rsvp-central.test.js tests/design-animation.test.js",
+    "test:rsvp": "node --test tests/rsvp-central.test.js",
+    "preview": "vite preview",
+    "verify:invitations": "node scripts/verify-invitations.mjs",
+    "typecheck": "tsc -b"
   },
   "dependencies": {
     "@react-router/node": "^7.18.2",
     "@tailwindcss/vite": "^4.3.3",
+    "framer-motion": "^13.1.0",
+    "isbot": "^5",
     "lucide-react": "^1.31.0",
-    "motion": "^13.1.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.2",
-    "tailwindcss": "^4.3.3",
-    "isbot": "^5"
+    "tailwindcss": "^4.3.3"
+  },
+  "overrides": {
+    "motion-dom": "13.0.0",
+    "motion-utils": "13.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -31,6 +41,8 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
+    "postcss": "8.5.26",
+    "sirv": "3.0.2",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.65.0",
     "vite": "^8.2.0"

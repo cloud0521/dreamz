@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router'
 import type { MetaFunction } from 'react-router'
 import Container from '../components/Container'
 import DesignProductDetails from '../components/DesignProductDetails'

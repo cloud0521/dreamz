@@ -1,5 +1,5 @@
 import { ArrowDownRight, ArrowLeft, ArrowUpRight, CalendarDays, Check, Images, MapPin, Music2, Users } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import Container from './Container'
 import DesignCard from './DesignCard'
 import DesignProductGallery from './DesignProductGallery'

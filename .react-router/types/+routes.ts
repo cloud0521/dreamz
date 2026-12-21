@@ -14,6 +14,12 @@ type Pages = {
   "/": {
     params: {};
   };
+  "/designs/:slug/:app": {
+    params: {
+      "slug": string;
+      "app": string;
+    };
+  };
   "/designs": {
     params: {};
   };
@@ -65,7 +71,11 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/designs" | "/designs/:slug" | "/digital-wedding-invitations" | "/wedding-rsvp" | "/guides" | "/guides/online-wedding-invitation-checklist" | "/guides/filipino-wedding-invitation-wording" | "/pricing" | "/faq" | "/contact" | "/terms" | "/refund-policy" | "/privacy" | "/*";
+    page: "/" | "/designs/:slug/:app" | "/designs" | "/designs/:slug" | "/digital-wedding-invitations" | "/wedding-rsvp" | "/guides" | "/guides/online-wedding-invitation-checklist" | "/guides/filipino-wedding-invitation-wording" | "/pricing" | "/faq" | "/contact" | "/terms" | "/refund-policy" | "/privacy" | "/*";
+  };
+  "pages/InvitationPage.tsx": {
+    id: "pages/InvitationPage";
+    page: "/designs/:slug/:app";
   };
   "layouts/RootLayout.tsx": {
     id: "layouts/RootLayout";
@@ -135,6 +145,7 @@ type RouteFiles = {
 
 type RouteModules = {
   "root": typeof import("./src/root.tsx");
+  "pages/InvitationPage": typeof import("./src/pages/InvitationPage.tsx");
   "layouts/RootLayout": typeof import("./src/layouts/RootLayout.tsx");
   "pages/HomePage": typeof import("./src/pages/HomePage.tsx");
   "pages/DesignsPage": typeof import("./src/pages/DesignsPage.tsx");

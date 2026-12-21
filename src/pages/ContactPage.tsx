@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { MessageCircle } from 'lucide-react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router'
 import Container from '../components/Container'
 import { invitationDesigns } from '../data/designs'
 import { businessInfo } from '../config/business'

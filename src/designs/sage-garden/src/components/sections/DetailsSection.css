@@ -1,0 +1,169 @@
+.wedding-day-section {
+  --wedding-day-paper: #f7f3e9;
+  --wedding-day-ink: #18382a;
+  --wedding-day-muted: #43543d;
+  --wedding-day-gold: #b89a58;
+  --wedding-day-dark-gold: #796022;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: calc(100% + 48px);
+  min-height: min(620px, 100svh);
+  overflow: clip;
+  padding: clamp(60px, 15vw, 104px) clamp(17px, 5.5vw, 42px)
+    calc(clamp(94px, 16vw, 122px) + env(safe-area-inset-bottom, 0px));
+  background: var(--wedding-day-paper);
+  color: var(--wedding-day-ink);
+  scroll-margin-top: 4px;
+}
+
+.wedding-day-botanical {
+  position: absolute;
+  display: block;
+  height: auto;
+  mix-blend-mode: darken;
+  pointer-events: none;
+}
+
+/* Both corner crops include lettering from the reference artwork. */
+.wedding-day-botanical-top {
+  top: 0;
+  left: 0;
+  width: clamp(86px, 30vw, 169px);
+  clip-path: polygon(0 0, 100% 0, 100% 29%, 82% 37%, 81% 53%, 51% 70%, 42% 100%, 0 100%);
+  mask-image: radial-gradient(ellipse at 8% 4%, black 57%, transparent 100%);
+}
+
+.wedding-day-botanical-bottom {
+  right: 0;
+  bottom: 0;
+  width: clamp(107px, 34vw, 193px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 75%, 33% 52%, 46% 37%, 63% 8%, 85% 0);
+  mask-image: radial-gradient(ellipse at 94% 96%, black 54%, transparent 100%);
+}
+
+.wedding-day-content {
+  position: relative;
+  width: min(100%, 620px);
+}
+
+.wedding-day-header {
+  margin-bottom: clamp(21px, 5vw, 31px);
+  text-align: center;
+}
+
+.wedding-day-eyebrow {
+  margin: 0;
+  color: var(--wedding-day-ink);
+  font: 600 clamp(10px, 2.9vw, 12px) / 1.4 "DM Sans", sans-serif;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.wedding-day-header .wedding-day-eyebrow {
+  letter-spacing: 0.28em;
+}
+
+.wedding-day-header h2 {
+  margin: 7px 0 0;
+  font: 400 clamp(31px, 9vw, 56px) / 1.12 var(--display);
+}
+
+.wedding-day-subtitle {
+  margin: 8px 0 0;
+  color: var(--wedding-day-muted);
+  font: italic clamp(14px, 4vw, 17px) / 1.5 var(--serif);
+}
+
+.wedding-day-date {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(55%, 210px);
+  margin: 19px auto 0;
+  color: var(--wedding-day-dark-gold);
+  font: 600 clamp(12px, 3.6vw, 15px) / 1.35 var(--serif);
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wedding-day-date-rule {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 6px;
+  background:
+    linear-gradient(90deg, transparent, var(--wedding-day-gold)) left center / calc(50% - 6px) 1px no-repeat,
+    linear-gradient(90deg, var(--wedding-day-gold), transparent) right center / calc(50% - 6px) 1px no-repeat;
+}
+
+.wedding-day-date-rule::before {
+  width: 5px;
+  height: 5px;
+  background: var(--wedding-day-gold);
+  transform: rotate(45deg);
+  content: "";
+}
+
+.wedding-day-event {
+  display: grid;
+  grid-template-columns: clamp(74px, 24vw, 132px) 1px minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(11px, 3.5vw, 25px);
+}
+
+.wedding-day-medallion {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: circle(47% at 50% 51%);
+}
+
+.wedding-day-vertical-divider {
+  height: 78%;
+  min-height: 56px;
+  background: var(--wedding-day-gold);
+  opacity: 0.75;
+}
+
+.wedding-day-event-copy h3 {
+  margin: 4px 0 2px;
+  font: 500 clamp(18px, 5.25vw, 29px) / 1.2 var(--serif);
+}
+
+.wedding-day-address {
+  margin: 0;
+  color: var(--wedding-day-muted);
+  font: clamp(13px, 3.6vw, 17px) / 1.45 var(--serif);
+}
+
+.wedding-day-time {
+  display: block;
+  margin-top: 4px;
+  color: var(--wedding-day-dark-gold);
+  font: italic clamp(14px, 3.8vw, 18px) / 1.45 var(--serif);
+}
+
+.wedding-day-separator {
+  height: 1px;
+  margin: clamp(15px, 4.5vw, 24px) 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--wedding-day-gold), transparent);
+}
+
+@media (max-width: 800px) {
+  .wedding-day-section { width: calc(100% + 28px); }
+}
+
+@media (max-width: 450px) {
+  .wedding-day-section { width: calc(100% + 20px); }
+}
+
+@media (min-width: 801px) {
+  .wedding-day-section {
+    width: min(80%, 1060px);
+    scroll-margin-top: 14px;
+  }
+}

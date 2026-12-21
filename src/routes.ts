@@ -6,6 +6,7 @@ import {
 } from '@react-router/dev/routes'
 
 export default [
+  route('designs/:slug/:app', 'pages/InvitationPage.tsx'),
   layout('layouts/RootLayout.tsx', [
     index('pages/HomePage.tsx'),
 

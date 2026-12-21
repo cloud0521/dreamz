@@ -1,0 +1,336 @@
+.invitation-flow,
+.invitation-opening,
+.rsvp-popup-backdrop {
+  --motion-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.chapel-book-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.closing-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rsvp-guest-fields {
+  --guest-field-gap: 18px;
+  gap: 0;
+}
+
+.rsvp-name-slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.rsvp-name-slot[data-active="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.rsvp-name-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rsvp-name-slot + .rsvp-name-slot .rsvp-name-field {
+  padding-top: var(--guest-field-gap);
+}
+
+.rsvp-redesign .rsvp-name-field input:focus-visible,
+.rsvp-redesign .rsvp-message-field textarea:focus-visible,
+.rsvp-redesign .rsvp-guest-count select:focus-visible {
+  outline: 1px solid #af9056;
+  outline-offset: -1px;
+}
+
+@media (max-width: 600px) {
+  .rsvp-guest-fields {
+    --guest-field-gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-reveal-state="pending"]:not(:focus-within),
+  [data-reveal="palette"][data-reveal-state="pending"] .attire-swatch {
+    opacity: 0;
+  }
+
+  [data-reveal][data-reveal-state="shown"] {
+    animation: wedding-settle var(--reveal-duration, 760ms)
+      var(--motion-out) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-reveal="art"] {
+    --reveal-distance: 8px;
+    --reveal-duration: 880ms;
+  }
+
+  [data-reveal="stationery"] {
+    --reveal-distance: 4px;
+  }
+
+  [data-reveal="form"][data-reveal-state="shown"] {
+    animation-name: wedding-form-reveal;
+    animation-duration: 520ms;
+  }
+
+  [data-reveal="form"][data-reveal-state="pending"] {
+    opacity: 1;
+  }
+
+  [data-reveal="fade"][data-reveal-state="shown"] {
+    animation-name: wedding-fade;
+  }
+
+  [data-reveal="photograph"][data-reveal-state="shown"] {
+    animation-name: wedding-fade;
+    --reveal-duration: 860ms;
+  }
+
+  [data-reveal="finale"][data-reveal-state="shown"] {
+    --reveal-duration: 1050ms;
+    --reveal-delay: 120ms;
+    --reveal-distance: 8px;
+  }
+
+  [data-reveal="line"][data-reveal-state="shown"] {
+    animation-name: wedding-line;
+    --reveal-duration: 960ms;
+  }
+
+  [data-reveal="palette"][data-reveal-state="shown"] {
+    animation: none;
+  }
+
+  [data-reveal="palette"][data-reveal-state="shown"] .attire-swatch {
+    animation: wedding-swatch 500ms var(--motion-out) var(--swatch-delay) backwards;
+  }
+
+  [data-motion="photo"] {
+    animation: wedding-photo-breathe var(--photo-period, 24s) var(--motion-in-out) infinite paused;
+  }
+
+  [data-motion="sway"] {
+    animation: wedding-botanical-sway var(--branch-period, 17s) var(--motion-in-out)
+      var(--branch-delay, 0s) infinite paused;
+  }
+
+  .announcement-portrait-frame img {
+    transform-origin: 61% 44%;
+  }
+
+  .announcement-branch-upper {
+    transform-origin: 78% 94%;
+  }
+
+  .announcement-branch-lower {
+    --branch-period: 19s;
+    --branch-delay: -5s;
+    transform-origin: 94% 82%;
+  }
+
+  .wedding-day-botanical-top {
+    --branch-rotation: 0.85deg;
+    transform-origin: 0% 48%;
+  }
+
+  .wedding-day-botanical-bottom {
+    --branch-period: 20s;
+    --branch-delay: -8s;
+    --branch-rotation: -0.85deg;
+    transform-origin: 100% 60%;
+  }
+
+  .countdown-floral-sway-bottom-left {
+    --branch-period: 19s;
+    --branch-delay: -6s;
+    --branch-rotation: -1.35deg;
+  }
+
+  .invitation-flow[data-motion-active="true"] .countdown-artwork[data-in-view] [data-motion="sway"] {
+    animation-play-state: running;
+  }
+
+  .love-story-photo img { --photo-period: 27s; }
+  .wedding-film-thumbnail { --photo-period: 22s; }
+  .closing > img { --photo-period: 26s; }
+
+  .film-play-button {
+    transition: scale 250ms var(--motion-out), background-color 250ms var(--motion-out);
+  }
+
+  .wedding-film-preview:is(:hover, :focus-visible) .film-play-button {
+    scale: 1.06;
+  }
+
+  .wedding-film-preview:active .film-play-button {
+    scale: 0.97;
+  }
+
+  .chapel-book-stage::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 -20% 4% -20%;
+    background: radial-gradient(ellipse, rgb(226 188 107 / 29%), transparent 68%);
+    content: "";
+    pointer-events: none;
+    opacity: 0;
+    animation: wedding-halo-enter 1400ms var(--motion-out) 380ms forwards,
+      wedding-halo-breathe 15s ease-in-out 1780ms infinite;
+  }
+
+  .attire-title-frame .attire-foil-reflection {
+    display: inline;
+    fill: none;
+    stroke: #fff1c2;
+    stroke-dasharray: 7 93;
+    stroke-linecap: round;
+    opacity: 0;
+    animation: wedding-foil 13s ease-in-out infinite paused;
+  }
+
+  .closing-particles span {
+    position: absolute;
+    top: calc(44% + mod(var(--particle-index) * 17%, 43%));
+    left: calc(12% + mod(var(--particle-index) * 23%, 76%));
+    width: calc(2px + mod(var(--particle-index), 3) * 1px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f4dda7;
+    opacity: 0;
+    animation: wedding-mote calc(15s + var(--particle-index) * 1.4s)
+      ease-in-out calc(var(--particle-index) * -2.7s) infinite paused;
+  }
+
+  .invitation-flow[data-motion-active="true"] [data-in-view],
+  .invitation-flow[data-motion-active="true"] .closing-particles[data-in-view] span,
+  .invitation-flow[data-motion-active="true"] .royal-scroll.is-closed .royal-tassel-motion[data-in-view] {
+    animation-play-state: running;
+  }
+
+  :root[data-wedding-tab-hidden] .chapel-book-stage::before,
+  :root[data-wedding-tab-hidden] :is(
+    .invitation-flow [data-ambient],
+    .invitation-flow [data-ambient] *,
+    .invitation-opening .opening-logo,
+    .invitation-opening .opening-flower-highlight,
+    .music-sound-bar
+  ) {
+    animation-play-state: paused !important;
+  }
+
+  .invitation-flow[data-motion-active="true"] .countdown-section:has(.countdown-artwork[data-in-view]) .countdown-shimmer-glint {
+    animation-play-state: running;
+  }
+
+  :root[data-wedding-tab-hidden] .countdown-shimmer-glint {
+    animation-play-state: paused !important;
+  }
+
+  .notes-faq-toggle::after {
+    transition-timing-function: var(--motion-out);
+  }
+
+  .notes-faq-answer {
+    transition: grid-template-rows 380ms var(--motion-in-out),
+      opacity 220ms ease-out;
+  }
+
+  .notes-faq-item.is-open .notes-faq-answer {
+    transition-delay: 0ms, 60ms;
+  }
+
+  .rsvp-name-slot {
+    transition: grid-template-rows 340ms var(--motion-in-out), opacity 230ms ease-out;
+  }
+
+  .rsvp-name-slot[data-active="true"] {
+    transition-delay: 0ms, 45ms;
+  }
+
+  .rsvp-thank-you {
+    animation: wedding-settle 680ms var(--motion-out) backwards;
+  }
+
+  .rsvp-success-check {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: wedding-check 600ms var(--motion-out) 150ms backwards;
+  }
+}
+
+.attire-foil-reflection { display: none; }
+
+.rsvp-success-icon {
+  width: 26px;
+  height: 26px;
+  color: #9a7740;
+}
+
+@keyframes wedding-settle {
+  from { opacity: 0; translate: 0 var(--reveal-distance, 6px); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes wedding-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wedding-form-reveal {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+@keyframes wedding-line {
+  from { opacity: 0; scale: 0.14 1; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes wedding-swatch {
+  from { opacity: 0; scale: 0.94; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes wedding-photo-breathe {
+  0%, 100% { scale: 1; }
+  52% { scale: 1.04; }
+}
+
+@keyframes wedding-botanical-sway {
+  0%, 17%, 100% { rotate: 0deg; }
+  42% { rotate: var(--branch-rotation, 1.35deg); }
+  71% { rotate: calc(var(--branch-rotation, 1.35deg) * -0.65); }
+}
+
+@keyframes wedding-halo-enter {
+  to { opacity: 0.65; }
+}
+
+@keyframes wedding-halo-breathe {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 0.94; }
+}
+
+@keyframes wedding-foil {
+  0%, 16% { stroke-dashoffset: 0; opacity: 0; }
+  22% { opacity: 0.42; }
+  36%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@keyframes wedding-mote {
+  0%, 18%, 100% { opacity: 0; translate: 0 0; }
+  40% { opacity: 0.32; }
+  73% { opacity: 0; translate: 5px -21px; }
+}
+
+@keyframes wedding-check {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

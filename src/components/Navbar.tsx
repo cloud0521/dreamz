@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { Link, NavLink } from 'react-router'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Container from './Container'
 
@@ -13,9 +13,6 @@ const navigation = [
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const location = useLocation()
-
-  useEffect(() => setMenuOpen(false), [location.pathname, location.hash])
   useEffect(() => {
     if (!menuOpen) return
     const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false) }
@@ -30,8 +27,8 @@ function Navbar() {
           <span>Dream<span className="brand-z">Z</span></span><small>Digital wedding experiences</small>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => item.to.startsWith('/#') ? <a key={item.name} href={item.to}>{item.name}</a> : <NavLink key={item.name} to={item.to}>{item.name}</NavLink>)}
-          <Link to="/contact" className="nav-cta">Get a free preview <span>↗</span></Link>
+          {navigation.map((item) => item.to.startsWith('/#') ? <a key={item.name} href={item.to} onClick={() => setMenuOpen(false)}>{item.name}</a> : <NavLink key={item.name} to={item.to} onClick={() => setMenuOpen(false)}>{item.name}</NavLink>)}
+          <Link to="/contact" className="nav-cta" onClick={() => setMenuOpen(false)}>Get a free preview <span>↗</span></Link>
         </nav>
         <button type="button" onClick={() => setMenuOpen((open) => !open)} className="menu-toggle" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation">
           {menuOpen ? <X size={21} strokeWidth={1.6} /> : <Menu size={21} strokeWidth={1.6} />}

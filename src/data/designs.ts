@@ -32,7 +32,7 @@ export const invitationDesigns: InvitationDesign[] = [
       { name: 'Garden sage', value: '#A8A68D' },
       { name: 'Deep plum', value: '#36121A' },
     ],
-    liveDemoUrl: 'https://b-and-g-rosy.vercel.app/',
+    liveDemoUrl: '/designs/burgundy-romance/burgundy-romance-app',
     seoTitle: 'Burgundy Wedding Invitation Design | DreamZ',
     seoDescription:
       'Explore the Burgundy Romance digital wedding invitation by DreamZ, designed for romantic and elegant weddings.',
@@ -88,7 +88,7 @@ export const invitationDesigns: InvitationDesign[] = [
       { name: 'Antique gold', value: '#B69A68' },
       { name: 'Burgundy', value: '#471721' },
     ],
-    liveDemoUrl: 'https://timeless-ivory.vercel.app/',
+    liveDemoUrl: '/designs/timeless-ivory/timeless-ivory-app',
     seoTitle: 'Ivory Wedding Invitation Design | DreamZ',
     seoDescription:
       'Explore the Timeless Ivory digital wedding invitation by DreamZ, designed for classic and elegant weddings.',
@@ -145,7 +145,7 @@ export const invitationDesigns: InvitationDesign[] = [
       { name: 'Antique gold', value: '#C5A35C' },
       { name: 'Warm ivory', value: '#F3EFE4' },
     ],
-    liveDemoUrl: 'https://sage-green-gold.vercel.app/',
+    liveDemoUrl: '/designs/sage-garden/sage-garden-app',
     seoTitle: 'Sage Green & Gold Wedding Invitation | DreamZ',
     seoDescription:
       'Explore the Sage Green & Gold digital wedding invitation by DreamZ, featuring rich emerald, soft sage, and elegant botanical details.',
@@ -223,9 +223,10 @@ export const invitationDesigns: InvitationDesign[] = [
       { name: 'Antique gold', value: '#C8A34D' },
       { name: 'Plum floral', value: '#57243F' },
     ],
-    liveDemoUrl: 'https://midnight-elegance.vercel.app/',
+    liveDemoUrl: '/designs/midnight-elegance/midnight-elegance-app',
     seoTitle: 'Midnight Elegance Wedding Invitation | DreamZ Philippines',
     seoDescription:
       'Explore Midnight Elegance, a digital wedding invitation with midnight navy, warm ivory, golden botanical details, RSVP, photo album, and wedding day information.',
   },
 ]
+

@@ -1,0 +1,226 @@
+.chapel-intro {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  isolation: isolate;
+  overflow: auto;
+  overscroll-behavior: none;
+  background: #f5f1e7;
+  color: #20382c;
+  text-align: center;
+}
+
+.chapel-page {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-height: 100%;
+  padding-block:
+    max(1px, env(safe-area-inset-top, 0px))
+    max(1px, env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+
+.chapel-watercolor,
+.chapel-frame,
+.chapel-branch {
+  position: absolute;
+  pointer-events: none;
+}
+
+.chapel-watercolor {
+  z-index: 0;
+  width: clamp(132px, 42%, 460px);
+  height: auto;
+  animation: chapel-fade 1000ms ease-out both;
+}
+
+.chapel-watercolor-top {
+  top: 0;
+  right: 0;
+  translate: 10% -13%;
+}
+
+.chapel-watercolor-bottom {
+  bottom: 0;
+  left: 0;
+  translate: -10% 13%;
+}
+
+.chapel-composition {
+  --chapel-frame-inset: clamp(30px, 6.8svh, 66px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(calc(100% - 36px), 500px);
+  padding: calc(var(--chapel-frame-inset) + 45px) 18px;
+}
+
+.chapel-frame {
+  z-index: 1;
+  inset: var(--chapel-frame-inset) 0;
+  border: 1px solid #b89a58;
+  border-radius: 50% / 27%;
+  animation: chapel-fade 1200ms ease-out both;
+}
+
+.chapel-frame::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #d5be85;
+  border-radius: inherit;
+  content: "";
+}
+
+.chapel-branch {
+  z-index: 2;
+  width: 46%;
+  height: auto;
+  animation: chapel-fade 1100ms ease-out 100ms both;
+}
+
+.chapel-branch-top {
+  top: calc(var(--chapel-frame-inset) * 0.52);
+  left: -4%;
+}
+
+.chapel-branch-bottom {
+  right: -4%;
+  bottom: calc(var(--chapel-frame-inset) * 0.52);
+}
+
+.chapel-scripture {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 340px);
+  animation: chapel-text-reveal 1100ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.chapel-divider {
+  display: block;
+  width: clamp(108px, 34vw, 145px);
+  height: auto;
+}
+
+.chapel-book {
+  display: block;
+  width: clamp(145px, 54vw, 240px);
+  max-width: 100%;
+  height: auto;
+  margin-top: 16px;
+}
+
+.chapel-scripture figure {
+  margin: 8px 0 0;
+}
+
+.chapel-scripture blockquote {
+  max-width: 13ch;
+  margin: 0 auto;
+  font: italic 400 clamp(31px, 9.6vw, 50px) / 1.19 var(--serif);
+  text-wrap: balance;
+}
+
+.chapel-scripture figcaption {
+  margin-top: 16px;
+}
+
+.chapel-scripture cite {
+  font-size: clamp(11px, 3vw, 14px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+}
+
+@keyframes chapel-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes chapel-text-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.has-silk-reveal .chapel-intro {
+  animation: chapel-dissolve 780ms ease-in-out 220ms both;
+}
+
+.has-silk-reveal .chapel-scripture {
+  animation: chapel-text-departure 450ms ease-in-out both;
+}
+
+@keyframes chapel-dissolve {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes chapel-text-departure {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes chapel-dissolve-reduced {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (max-height: 680px) {
+  .chapel-composition {
+    --chapel-frame-inset: clamp(20px, 5svh, 38px);
+    padding-block: calc(var(--chapel-frame-inset) + 32px);
+  }
+
+  .chapel-branch {
+    width: 39%;
+  }
+
+  .chapel-divider {
+    width: min(112px, 30vw);
+  }
+
+  .chapel-book {
+    width: clamp(122px, 37svh, 178px);
+    margin-top: 12px;
+  }
+
+  .chapel-scripture figcaption {
+    margin-top: 12px;
+  }
+}
+
+@media (max-height: 490px) {
+  .chapel-composition {
+    padding-block: calc(var(--chapel-frame-inset) + 17px);
+  }
+
+  .chapel-branch {
+    width: min(34%, 23svh);
+  }
+
+  .chapel-book {
+    width: min(140px, 33svh);
+  }
+
+  .chapel-scripture blockquote {
+    font-size: clamp(28px, 7svh, 36px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapel-watercolor,
+  .chapel-frame,
+  .chapel-branch,
+  .chapel-scripture,
+  .has-silk-reveal .chapel-scripture {
+    animation: none;
+  }
+
+  .has-silk-reveal .chapel-intro {
+    animation: chapel-dissolve-reduced 220ms ease-out both !important;
+  }
+}

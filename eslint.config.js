@@ -8,6 +8,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores([
     'dist',
+    'apps/**',
     'build',
     '.react-router',
     '.react-router/**',
@@ -35,6 +36,13 @@ export default defineConfig([
       'src/layouts/**/*.{ts,tsx}',
     ],
 
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+
+  {
+    files: ['src/designs/*/src/contexts/**/*.{ts,tsx}'],
     rules: {
       'react-refresh/only-export-components': 'off',
     },
