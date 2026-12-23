@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Illustrated memory: A GOLDEN-HOUR QUESTION, ANSWERED WITH YES">
-  <defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#e8ece2"/><stop offset="1" stop-color="#cbd8ca"/></linearGradient></defs>
-  <rect width="1200" height="900" fill="url(#paper)"/>
-  <circle cx="600" cy="355" r="112" fill="#b3c3b1" opacity=".58"/>
-  <path d="M245 820c32-185 155-293 355-293s323 108 355 293" fill="#94a991" opacity=".58"/>
-  <text x="600" y="740" text-anchor="middle" fill="#526b55" font-family="Georgia,serif" font-size="32" letter-spacing="5">A GOLDEN-HOUR QUESTION, ANSWERED WITH YES</text>
-</svg>

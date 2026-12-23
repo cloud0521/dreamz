@@ -6,12 +6,22 @@
  */
 const SPREADSHEET_ID = "1e0vA7TKsnaSTS7raOC6jN5r4Hv2zt180TR2Qy7USlaA";
 const SHEET_MAP = {
+  "pearl-reverie": "Pearl Reverie",
+  "azure-heritage": "Azure Heritage",
   "midnight-elegance": "Midnight Elegant",
   "timeless-ivory": "Timess Ivory",
   "burgundy-romance": "Burgundy Romance",
   "sage-garden": "Sage Green and Gold",
 };
 const RSVP_SCHEMAS = {
+  "pearl-reverie": {
+    maxGuests: 1, maxNameLength: 160, maxMessageLength: 2000,
+    headers: ["Timestamp", "Full Name", "Attendance", "Submission ID", "Message", "Guest Count"],
+  },
+  "azure-heritage": {
+    maxGuests: 1, maxNameLength: 160, maxMessageLength: 2000,
+    headers: ["Timestamp", "Full Name", "Attendance", "Submission ID", "Message", "Guest Count"],
+  },
   "midnight-elegance": {
     maxGuests: 10,
     maxNameLength: 160,
@@ -355,3 +365,4 @@ function bytesToHex_(bytes) {
 function jsonResponse_(payload) {
   return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
 }
+

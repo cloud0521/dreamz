@@ -1,0 +1,106 @@
+.pearl-reverie .pr-attire {
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1rem, 5vw, 3rem);
+  color: #382719;
+  background: radial-gradient(ellipse at 15% 12%, #eadbc366, transparent 50%),
+    #faf5ec url('./assets/pearlescent-paper.webp') center / cover;
+}
+.pr-attire-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "heading" "illustration" "palette";
+  gap: 1.35rem;
+  width: min(100%, 64rem);
+  margin-inline: auto;
+  text-align: center;
+}
+.pr-attire-heading { grid-area: heading; }
+.pearl-reverie .pr-attire-eyebrow {
+  margin: 0 0 .45rem;
+  color: #74572d;
+  font: 600 .72rem/1.4 Georgia, serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.pearl-reverie .pr-attire-heading h2 {
+  margin: 0;
+  font: 400 clamp(2.45rem, 9vw, 5rem)/.98 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.pr-attire-divider { width: 8rem; height: auto; margin: .65rem auto; }
+.pearl-reverie .pr-attire-description {
+  margin: 0 auto;
+  max-width: 32ch;
+  font: 400 1rem/1.5 Georgia, serif;
+}
+.pearl-reverie .pr-attire-note {
+  width: fit-content;
+  max-width: 100%;
+  margin: .85rem auto 0;
+  padding: .35rem .85rem;
+  border-block: 1px solid #b3955970;
+  background: linear-gradient(90deg, transparent, #eadbc36b, transparent);
+  color: #503820;
+  font: italic 400 .95rem/1.4 Georgia, serif;
+}
+.pr-attire-illustration {
+  grid-area: illustration;
+  position: relative;
+  isolation: isolate;
+  width: min(80%, 15rem);
+  margin: 0 auto;
+}
+.pr-attire-illustration::before {
+  content: '';
+  position: absolute;
+  inset: 5% 0 3%;
+  z-index: -1;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(ellipse, #e6ceb4a1, #eadbc344 60%, transparent 73%);
+}
+.pr-attire-illustration img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.pr-attire-palette {
+  grid-area: palette;
+  padding: .9rem 0 0;
+  border-top: 1px solid #b3955960;
+}
+.pearl-reverie .pr-attire-palette h3 {
+  font: italic 400 clamp(1.65rem, 5vw, 2.25rem)/1.08 'Cormorant Garamond', Georgia, serif;
+}
+.pr-attire-swatches {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .35rem;
+  max-width: 32rem;
+  margin: .95rem auto 0;
+  padding: 0;
+}
+.pr-attire-swatches li {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .5rem;
+  font: 400 clamp(.78rem, 3.6vw, .95rem)/1.24 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.pr-attire-swatch {
+  width: clamp(2.2rem, 10vw, 3.15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #a283567a;
+  box-shadow: inset 0 0 0 2px #fff7e9aa, 0 2px 4px #62482526;
+}
+@media (min-width: 760px) {
+  .pr-attire-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas: "illustration heading" "illustration palette";
+    align-items: center;
+    gap: 1.6rem clamp(2rem, 5vw, 5rem);
+  }
+  .pr-attire-illustration { width: min(100%, 22rem); }
+  .pr-attire-heading { align-self: end; }
+  .pr-attire-palette { padding-bottom: 1rem; }
+}

@@ -1,0 +1,129 @@
+.pearl-reverie .pr-venues {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(2.8rem, 7vw, 6rem) clamp(.75rem, 4vw, 3rem);
+  color: #382719;
+  background: radial-gradient(ellipse at 85% 90%, #eadbc392, transparent 57%),
+    #faf5ec url('./assets/pearlescent-paper.webp') center / cover;
+}
+.pr-venue-silk {
+  position: absolute; z-index: -1; width: clamp(5rem, 21vw, 22rem);
+  height: auto; pointer-events: none; mix-blend-mode: multiply;
+}
+.pr-venue-silk-top {
+  top: 0; left: 0; transform-origin: top left;
+  mask-image: radial-gradient(ellipse 100% 100% at top left, #000 35%, transparent 99%);
+}
+.pr-venue-silk-bottom {
+  bottom: 0; right: 0; transform-origin: bottom right;
+  mask-image: radial-gradient(ellipse 100% 100% at bottom right, #000 35%, transparent 99%);
+}
+.pr-venues-heading { text-align: center; margin: 0 auto clamp(1.5rem, 5vw, 3.3rem); }
+.pr-venue-rings, .pr-venue-divider { margin-inline: auto; height: auto; mix-blend-mode: multiply; }
+.pr-venue-rings { width: clamp(3rem, 13vw, 5rem); mask-image: radial-gradient(ellipse 74% 74%, #000 55%, transparent 98%); }
+.pr-venue-divider { width: clamp(7rem, 27vw, 13rem); margin-block: .55rem; mask-image: radial-gradient(ellipse 66% 72%, #000 50%, transparent 98%); }
+.pearl-reverie .pr-venues-heading h2 {
+  font: italic 400 clamp(2.7rem, 9vw, 5.3rem)/1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.035em;
+}
+.pearl-reverie .pr-venues-heading p, .pearl-reverie .pr-venue-label {
+  margin: 0; font: 600 .7rem/1.4 Georgia, serif;
+  text-transform: uppercase; letter-spacing: .2em; color: #765621;
+}
+.pr-venue-journey {
+  --medallion: clamp(44px, 13vw, 56px);
+  --stop-gap: 1.25rem;
+  display: grid; gap: var(--stop-gap); width: min(100%, 65rem);
+  margin: 0 auto; padding: 0; list-style: none;
+}
+.pr-venue-stop {
+  position: relative; display: grid; min-width: 0;
+  grid-template-columns: var(--medallion) minmax(0, 1fr);
+  grid-template-rows: minmax(var(--medallion), auto);
+  column-gap: clamp(.45rem, 2.5vw, 1rem); align-items: start;
+}
+.pr-venue-path {
+  position: absolute; top: calc(var(--medallion) / 2); left: calc(var(--medallion) / 2);
+  width: 10px; height: calc(100% + var(--stop-gap));
+  transform: translateX(-50%);
+  background: linear-gradient(#bb924c, #c29a54 50%, #a5834a) center / 1px 100% no-repeat;
+  pointer-events: none;
+}
+.pr-venue-path span {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 9px; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 33% 28%, #fff 10%, #f5e8cf 42%, #bc9454);
+}
+.pr-venue-medallion {
+  grid-column: 1; grid-row: 1;
+  width: var(--medallion); aspect-ratio: 1; object-fit: cover;
+  border-radius: 50%; position: relative; z-index: 1;
+  clip-path: circle(46%);
+}
+.pr-venue-paper {
+  grid-column: 2; grid-row: 1;
+  position: relative; isolation: isolate; min-width: 0;
+  padding: clamp(.85rem, 3vw, 1.7rem);
+  text-align: center; filter: drop-shadow(1px 4px 5px #573b1d26);
+}
+.pr-venue-paper::before, .pr-venue-paper::after {
+  content: ''; position: absolute; pointer-events: none;
+  clip-path: polygon(0 1%, 13% 0, 25% 1%, 39% .3%, 55% 1%, 69% 0, 84% 1%, 99% 0, 100% 24%, 99.4% 48%, 100% 74%, 99% 100%, 86% 99%, 72% 100%, 57% 99%, 43% 100%, 29% 99%, 13% 100%, 0 99%, .7% 74%, 0 51%, .5% 24%);
+}
+.pr-venue-paper::before { z-index: -2; inset: 3px -2px -4px; background: #ddc7a6; }
+.pr-venue-paper::after {
+  z-index: -1; inset: 0;
+  background: linear-gradient(135deg, #faf5ec80, #faf5ec45), #faf5ec url('./assets/pearlescent-paper.webp') center / cover;
+}
+.pearl-reverie .pr-venue-paper h3 {
+  margin: .3rem 0 .8rem;
+  font: 400 clamp(1.65rem, 5.8vw, 3.05rem)/1.02 'Cormorant Garamond', Georgia, serif;
+  text-wrap: balance;
+}
+.pr-venue-picture { margin: 0 0 .85rem; }
+.pr-venue-picture img {
+  width: 100%; height: auto; aspect-ratio: 3.65;
+  object-fit: contain; mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse 67% 71%, #000 65%, transparent 99%);
+}
+.pr-venue-picture figcaption { font: italic .75rem/1.25 Georgia, serif; color: #69513a; }
+.pr-venue-information {
+  display: inline-grid; gap: .45rem; text-align: left; list-style: none;
+  margin: 0 auto .75rem; padding: 0; font: 400 clamp(.94rem, 3vw, 1.03rem)/1.35 Georgia, serif;
+}
+.pr-venue-information li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: .48rem; }
+.pr-venue-information svg, .pr-venue-map svg { width: 1rem; height: 1rem; color: #907038; margin-top: .1rem; }
+.pearl-reverie .pr-venue-map {
+  display: flex; width: fit-content; margin-inline: auto; align-items: center;
+  gap: .35rem; min-height: 44px; padding: .4rem .9rem; border-radius: 2rem;
+  border: 1px solid #b39559; color: #382719; text-decoration: none;
+  background: linear-gradient(#faf5ec, #eadbc3); box-shadow: 0 2px 4px #60421d20;
+  font: 600 1.05rem/1.1 'Cormorant Garamond', Georgia, serif;
+}
+.pr-venue-map:hover { background: #f7ead3; }
+.pr-venue-map:active { box-shadow: none; }
+@media (min-width: 800px) {
+  .pr-venue-journey { --medallion: 74px; --stop-gap: 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr-venue-journey[data-single=true] { grid-template-columns: minmax(0, 1fr); max-width: 32rem; }
+  .pr-venue-stop { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--medallion) 1fr; gap: .95rem; align-items: stretch; }
+  .pr-venue-medallion { justify-self: center; }
+  .pr-venue-paper { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; }
+  .pr-venue-map { margin-top: auto; }
+  .pr-venue-path {
+    top: calc(var(--medallion) / 2); left: 50%;
+    width: calc(100% + var(--stop-gap)); height: 10px;
+    transform: translateY(-50%);
+    background-size: 100% 1px;
+  }
+  .pr-venue-path span { top: 50%; left: 50%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pr-venue-silk { animation: pr-venue-silk-flow 24s ease-in-out infinite; }
+  .pr-venue-rings, .pr-venue-divider, .pr-venue-medallion { animation: pr-venue-gold-light 21s ease-in-out infinite; }
+  .pr-venue-map { transition: transform .2s ease, box-shadow .2s ease; }
+  .pr-venue-map:hover { transform: translateY(-1px); }
+  .pr-venue-map:active { transform: translateY(1px); }
+  @keyframes pr-venue-silk-flow { 0%, 50%, 100% { transform: rotate(0); } 25% { transform: rotate(.7deg); } }
+  @keyframes pr-venue-gold-light { 0%, 72%, 94%, 100% { filter: brightness(1); } 83% { filter: brightness(1.07); } }
+}

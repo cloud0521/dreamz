@@ -1,1 +1,0 @@
-import{F as e,N as t}from"./jsx-runtime-_fbaRBGQ.js";var n=e(t(),1);function r({design:e,href:t}){return(0,n.useEffect)(()=>{let n=document.createElement(`link`);return n.rel=`stylesheet`,n.href=t,n.dataset.dreamzDesignFonts=e,document.head.appendChild(n),()=>n.remove()},[e,t]),null}export{r as t};

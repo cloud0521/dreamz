@@ -228,5 +228,52 @@ export const invitationDesigns: InvitationDesign[] = [
     seoDescription:
       'Explore Midnight Elegance, a digital wedding invitation with midnight navy, warm ivory, golden botanical details, RSVP, photo album, and wedding day information.',
   },
+
+  {
+    id: 'pearl-reverie',
+    name: 'Pearl Reverie',
+    slug: 'pearl-reverie',
+    shortDescription: 'Blush roses, pearl white, and champagne gold.',
+    description: 'A soft floral wedding invitation with blush roses, pearl white, and delicate champagne accents.',
+    theme: 'Floral Romance',
+    previewImage: '/design-assets/pearl-reverie/preview-1.svg',
+    galleryImages: [
+      { src: '/design-assets/pearl-reverie/preview-1.svg', alt: 'Pearl Reverie blush floral invitation for Eve and Ray', label: 'Invitation', width: 1024, height: 1536 },
+      { src: '/design-assets/pearl-reverie/preview-2.svg', alt: 'Pearl Reverie wedding day details', label: 'Wedding day', width: 1024, height: 1536 },
+      { src: '/design-assets/pearl-reverie/preview-3.svg', alt: 'Pearl Reverie RSVP stationery', label: 'RSVP', width: 1024, height: 1536 },
+    ],
+    palette: [
+      { name: 'Blush rose', value: '#D9A7AE' },
+      { name: 'Pearl white', value: '#F9F1E9' },
+      { name: 'Champagne gold', value: '#997047' },
+    ],
+    liveDemoUrl: '/designs/pearl-reverie/pearl-reverie-app',
+    seoTitle: 'Pearl Reverie Wedding Invitation | DreamZ',
+    seoDescription: 'Explore Pearl Reverie, a romantic digital wedding invitation with blush roses, pearl white, and champagne gold.',
+  },
+  {
+    id: 'azure-heritage',
+    name: 'Azure Heritage',
+    slug: 'azure-heritage',
+    shortDescription: 'Powder blue, ivory florals, and antique gold.',
+    description: 'A Filipino-inspired botanical wedding invitation with powder blue florals, ivory, and antique gold accents.',
+    theme: 'Botanical Heritage',
+    previewImage: '/design-assets/azure-heritage/preview-1.svg',
+    galleryImages: [
+      { src: '/design-assets/azure-heritage/preview-1.svg', alt: 'Azure Heritage blue botanical invitation for Amara and Julian', label: 'Invitation', width: 1024, height: 1536 },
+      { src: '/design-assets/azure-heritage/preview-2.svg', alt: 'Azure Heritage wedding day details', label: 'Wedding day', width: 1024, height: 1536 },
+      { src: '/design-assets/azure-heritage/preview-3.svg', alt: 'Azure Heritage RSVP stationery', label: 'RSVP', width: 1024, height: 1536 },
+    ],
+    palette: [
+      { name: 'Powder blue', value: '#A6C3D5' },
+      { name: 'Ivory', value: '#F5EFDF' },
+      { name: 'Antique gold', value: '#856437' },
+      { name: 'Slate blue', value: '#29475E' },
+    ],
+    liveDemoUrl: '/designs/azure-heritage/azure-heritage-app',
+    seoTitle: 'Azure Heritage Wedding Invitation | DreamZ',
+    seoDescription: 'Explore Azure Heritage, a Filipino-inspired digital wedding invitation with powder blue botanicals, ivory, and antique gold.',
+  },
 ]
+
 

@@ -1,0 +1,244 @@
+.pearl-reverie .pr-envelope {
+  --gate-espresso: #382719;
+  background: radial-gradient(ellipse at 50% 42%, #eadbc3 0%, #f8f0e3 64%, #e6d1af 100%);
+  color: var(--gate-espresso);
+}
+
+.pearl-reverie .pr-keepsake-background {
+  opacity: 1;
+  background-size: 260% 260%;
+  background-position: center;
+  overflow: hidden;
+}
+.pearl-reverie .pr-keepsake-background::before,
+.pearl-reverie .pr-keepsake-background::after {
+  content: '';
+  position: absolute;
+  width: min(48vw, 32rem);
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.pearl-reverie .pr-keepsake-background::before {
+  top: 0;
+  left: 0;
+  aspect-ratio: 1.25;
+  background-image: url('./assets/gate-corner-upper.webp');
+  mask-image: radial-gradient(ellipse 100% 100% at top left, #000 38%, transparent 95%);
+}
+.pearl-reverie .pr-keepsake-background::after {
+  bottom: 0;
+  right: 0;
+  aspect-ratio: 1;
+  background-image: url('./assets/gate-corner-lower.webp');
+  mask-image: radial-gradient(ellipse 100% 100% at bottom right, #000 40%, transparent 95%);
+}
+.pearl-reverie .pr-gate-title { grid-row: 1; position: relative; z-index: 1; }
+.pearl-reverie .pr-gate-divider { display: block; width: clamp(7rem, 30vw, 13rem); height: auto; margin: .4rem auto 0; }
+.pearl-reverie .pr-gate-title .pr-hero-monogram { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+.pearl-reverie .pr-envelope[data-opening=true] .pr-gate-title { opacity: 0; transition: opacity .35s ease; }
+
+.pearl-reverie .pr-keepsake-heading {
+  color: var(--gate-espresso);
+  font-size: clamp(2.5rem, min(11vw, 9dvh), 5.5rem);
+}
+
+.pearl-reverie .pr-keepsake-envelope {
+  position: relative;
+  width: var(--envelope-width);
+  aspect-ratio: 1.75;
+  perspective: 1100px;
+  isolation: isolate;
+  box-shadow: 0 19px 28px -12px rgba(74, 45, 20, .48), 0 4px 9px rgba(74, 45, 20, .18);
+}
+
+.pearl-reverie :is(.pr-envelope-back, .pr-envelope-flap, .pr-envelope-pocket) {
+  position: absolute;
+  inset: 0;
+}
+.pearl-reverie .pr-envelope-back {
+  background: #eee0cd var(--lining) center / cover;
+  border: 1px solid rgba(131,99,62,.3);
+}
+.pearl-reverie .pr-envelope-flap {
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+}
+.pearl-reverie :is(.pr-flap-front, .pr-flap-reverse) {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 56%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.pearl-reverie .pr-flap-front {
+  background: linear-gradient(175deg, rgba(255,255,255,.25), rgba(103,73,43,.12)), #f1e5d6 var(--nacre) center / cover;
+}
+.pearl-reverie .pr-flap-front svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(125, 89, 47, .52);
+  stroke-width: 1;
+}
+.pearl-reverie .pr-flap-reverse {
+  transform: rotateY(180deg);
+  background: #eee0cd var(--lining) center / cover;
+}
+.pearl-reverie .pr-envelope-pocket {
+  background: linear-gradient(155deg, rgba(255,255,255,.2), transparent 65%, rgba(103,73,43,.12)), #f1e5d6 var(--nacre) center / cover;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+.pearl-reverie .pr-envelope-pocket svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(111,81,48,.32);
+  stroke-width: 1;
+}
+.pearl-reverie .pr-envelope-letter {
+  position: absolute;
+  left: 7%;
+  top: 10%;
+  width: 86%;
+  height: 82%;
+  overflow: hidden;
+  background: #f7ecdc;
+  border: 1px solid #e4d1b6;
+  box-shadow: 0 2px 10px rgba(72,49,28,.15);
+}
+.pearl-reverie .pr-envelope-letter img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pearl-reverie .pr-letter-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: .35em;
+  color: #fff4e4;
+  background: linear-gradient(transparent, rgba(48,30,22,.7));
+  font: 400 clamp(.8rem, 3vw, 1.5rem)/1.15 'Cormorant Garamond', Georgia, serif;
+}
+.pearl-reverie .pr-letter-caption span { display: block; }
+
+.pearl-reverie .pr-envelope-back { z-index: 1; }
+.pearl-reverie .pr-envelope-flap { z-index: 4; }
+.pearl-reverie .pr-envelope[data-flap-open=true] .pr-envelope-flap { z-index: 0; }
+.pearl-reverie .pr-envelope-letter { z-index: 2; }
+.pearl-reverie .pr-envelope-pocket { z-index: 3; }
+.pearl-reverie .pr-envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 5;
+  width: 16%;
+  filter: drop-shadow(0 3px 3px rgba(76, 48, 20, .35));
+}
+.pearl-reverie .pr-envelope-seal img { width: 100%; height: 100%; display: block; }
+.pearl-reverie .pr-envelope-seal span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #79501f;
+  font: 400 clamp(.7rem, 2.8vw, 1.7rem)/1 'Cormorant Garamond', Georgia, serif;
+  text-shadow: 0 1px 0 #f4dca2, 0 -1px 0 #704820;
+}
+
+.pearl-reverie .pr-keepsake-action {
+  z-index: 1;
+  margin-bottom: clamp(1rem, 4dvh, 2.5rem);
+  padding: .65rem 1.65rem;
+  border: 1px solid #b39559;
+  border-radius: 2rem;
+  background: #f8f0e3;
+  color: #382719;
+  box-shadow: 0 3px 9px rgba(91, 63, 30, .16);
+}
+.pearl-reverie .pr-keepsake-action::before,
+.pearl-reverie .pr-keepsake-action::after { content: none; }
+
+.pearl-reverie .pr-keepsake-action span { text-decoration: none !important; }
+.pearl-reverie .pr-keepsake-action span[aria-hidden] { color: #a17b3d; padding-inline: .35em; }
+.pearl-reverie .pr-keepsake-action:focus-visible { outline: 2px solid #795935; outline-offset: 4px; }
+
+/* The extracted print lives outside the envelope's clipping and stacking context. */
+.pr-letter-transfer {
+  position: fixed;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f8f0e3;
+  transform-origin: top left;
+}
+.pr-letter-transfer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .pearl-reverie.pr-root .pr-envelope {
+    --envelope-width: 110vw;
+    grid-template-rows: max-content max-content max-content;
+    align-content: center;
+    gap: clamp(1.25rem, 5dvh, 3rem);
+    padding-block: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+  .pearl-reverie .pr-keepsake-art { height: auto; }
+  .pearl-reverie .pr-keepsake-heading { font-size: clamp(2.8rem, 12vw, 5rem); }
+  .pearl-reverie .pr-keepsake-action { margin-bottom: 0; }
+}
+
+@media (min-width: 768px) and (orientation: landscape) {
+  .pearl-reverie.pr-root .pr-envelope {
+    grid-template-rows: max-content max-content max-content;
+    align-content: center;
+    gap: clamp(1.25rem, 4dvh, 3rem);
+  }
+  .pearl-reverie .pr-keepsake-art { height: auto; }
+  .pearl-reverie .pr-keepsake-action { margin-bottom: 0; }
+  .pearl-reverie .pr-keepsake-background {
+    background-image: radial-gradient(ellipse at center, #f8f0e3 15%, #eadbc3 100%) !important;
+    overflow: hidden;
+  }
+  .pearl-reverie .pr-keepsake-background::before,
+  .pearl-reverie .pr-keepsake-background::after {
+    content: '';
+    position: absolute;
+    width: min(35vw, 32rem);
+    aspect-ratio: 1.25;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+  .pearl-reverie .pr-keepsake-background::before {
+    top: 0;
+    left: 0;
+    background-image: url('./assets/gate-corner-upper.webp');
+    mask-image: radial-gradient(ellipse 100% 100% at top left, #000 38%, transparent 95%);
+  }
+  .pearl-reverie .pr-keepsake-background::after {
+    bottom: 0;
+    right: 0;
+    aspect-ratio: 1;
+    background-image: url('./assets/gate-corner-lower.webp');
+    mask-image: radial-gradient(ellipse 100% 100% at bottom right, #000 40%, transparent 95%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pearl-reverie .pr-keepsake-background::before,
+  .pearl-reverie .pr-keepsake-background::after {
+    animation: pr-corner-settle 18s ease-in-out infinite alternate;
+  }
+  @keyframes pr-corner-settle {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.035); }
+  }
+}

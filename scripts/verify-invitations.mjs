@@ -10,6 +10,8 @@ const slugs = [
   'timeless-ivory',
   'sage-garden',
   'midnight-elegance',
+  'pearl-reverie',
+  'azure-heritage',
 ];
 const sitemap = read('sitemap.xml');
 const robots = read('robots.txt');
@@ -81,3 +83,4 @@ for (const path of [
 }
 
 console.log('Verified unified fallback, sitemap, shared assets, and robots policy.');
+

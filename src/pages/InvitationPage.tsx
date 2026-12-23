@@ -3,6 +3,8 @@ import { useParams } from 'react-router'
 import { invitationDesigns } from '../data/designs'
 
 const modules = {
+  'pearl-reverie': lazy(() => import('../designs/pearl-reverie/DesignModule')),
+  'azure-heritage': lazy(() => import('../designs/azure-heritage/DesignModule')),
   'burgundy-romance': lazy(() => import('../designs/burgundy-romance/DesignModule')),
   'timeless-ivory': lazy(() => import('../designs/timeless-ivory/DesignModule')),
   'sage-garden': lazy(() => import('../designs/sage-garden/DesignModule')),
@@ -35,3 +37,4 @@ export default function InvitationPage() {
     </div>
   )
 }
+

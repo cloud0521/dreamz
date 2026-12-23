@@ -1,6 +1,12 @@
 import { createHmac } from "node:crypto";
 
 export const RSVP_DESIGNS = Object.freeze({
+  "pearl-reverie": Object.freeze({
+    tab: "Pearl Reverie", maxGuests: 1, maxNameLength: 160, maxMessageLength: 2000, storesGuestCount: true,
+  }),
+  "azure-heritage": Object.freeze({
+    tab: "Azure Heritage", maxGuests: 1, maxNameLength: 160, maxMessageLength: 2000, storesGuestCount: true,
+  }),
   "midnight-elegance": Object.freeze({
     tab: "Midnight Elegant",
     maxGuests: 10,
@@ -309,3 +315,4 @@ export async function forwardRsvp(request, payload, environment, fetchImpl = fet
     payload: { ok: false, code: backendPayload?.code || "SERVICE_ERROR", message: backendPayload?.message || "We could not save your RSVP. Please try again later." },
   };
 }
+

@@ -1,0 +1,90 @@
+.pearl-reverie .pr-story {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+  padding: clamp(3.5rem, 7vw, 6rem) 0 0;
+  background: #faf5ec linear-gradient(135deg, #eadbc380, transparent 38%, #eadbc366);
+  color: #382719;
+}
+.pr-story-art { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.pr-story-art img { position: absolute; height: auto; }
+.pr-story-floral { width: clamp(5rem, 24vw, 13rem); }
+.pr-story-floral-top { top: 0; left: 0; transform-origin: top left; }
+.pr-story-floral-bottom {
+  position: absolute; bottom: 0; right: 0; width: clamp(3.5rem, 16vw, 7rem);
+  pointer-events: none; transform-origin: bottom right;
+}
+.pr-story-silk { width: clamp(8rem, 34vw, 23rem); }
+.pr-story-silk-top { top: 0; right: 0; transform-origin: top right; }
+.pr-story-silk-bottom {
+  position: absolute; bottom: 0; left: 0; width: clamp(5.5rem, 24vw, 10rem);
+  height: auto; pointer-events: none; transform-origin: bottom left;
+}
+.pr-story-header, .pr-story-journey { width: min(100%, 31rem); padding-inline: clamp(1.25rem, 5vw, 2rem); }
+.pr-story-header, .pr-story-quote { text-align: center; }
+.pearl-reverie .pr-story h2 {
+  font: 400 clamp(2.7rem, 9vw, 5rem)/.96 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.035em;
+}
+.pr-story h2 em { display: block; font-size: .7em; margin-bottom: .12em; }
+.pr-story-divider { display: block; width: 8.5rem; height: auto; margin: .9rem auto; }
+.pearl-reverie .pr-story-header p { max-width: 30ch; margin: auto; font: italic 400 1.2rem/1.4 'Cormorant Garamond', Georgia, serif; }
+.pr-story-timeline { --icon: clamp(48px, 14vw, 58px); list-style: none; padding: 0; margin: 0; }
+.pr-story-timeline li { display: grid; grid-template-columns: var(--icon) 1fr; gap: clamp(.75rem, 4vw, 1.25rem); position: relative; padding-bottom: 1.5rem; }
+.pr-story-timeline li:last-child { padding-bottom: 0; }
+.pr-story-line { position: absolute; left: calc(var(--icon) / 2); top: calc(var(--icon) / 2); height: 100%; width: 1px; background: #b39559; transform-origin: top; }
+.pr-story-line::after {
+  content: ''; position: absolute; bottom: calc(var(--icon) * .65); left: 50%; translate: -50% 0;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, white, #eadbc3 55%, #b39559);
+}
+.pr-story-icon { position: relative; width: var(--icon); height: var(--icon); object-fit: contain; border-radius: 50%; background: #faf5ec; }
+.pearl-reverie .pr-story h3 { font: 400 clamp(1.35rem, 4.4vw, 1.65rem)/1.05 'Cormorant Garamond', Georgia, serif; }
+.pearl-reverie .pr-story-timeline p { margin: .35rem 0 0; font: 400 1rem/1.5 Georgia, serif; }
+.pr-story-quote { margin-top: 1.75rem; }
+.pearl-reverie .pr-story-quote blockquote { font: italic 400 1.3rem/1.35 'Cormorant Garamond', Georgia, serif; }
+.pr-story-photo { position: relative; width: 100%; margin: 0; min-width: 0; }
+.pr-story-photo-window { overflow: hidden; aspect-ratio: 4 / 3; mask-image: linear-gradient(transparent, #000 19%, #000 93%, transparent); }
+.pr-story-portrait { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pr-story-trim { position: absolute; width: 100%; height: auto; bottom: 0; pointer-events: none; }
+@media (min-width: 900px) {
+  .pearl-reverie .pr-story {
+    grid-template-columns: minmax(0, 29rem) minmax(0, 35rem);
+    justify-content: center; align-items: center;
+    column-gap: clamp(2rem, 6vw, 6rem); padding-inline: 2.5rem; padding-bottom: 4rem;
+  }
+  .pr-story-header { grid-column: 1 / -1; }
+  .pr-story-journey { padding-inline: 0; }
+  .pr-story-photo-window { aspect-ratio: 5 / 4; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pr-story-portrait { animation: pr-story-breathe 24s ease-in-out infinite alternate; }
+  .pr-story-floral-top, .pr-story-floral-bottom, .pr-story-silk { animation: pr-story-sway 20s ease-in-out infinite; }
+  .pr-story-line::after { animation: pr-story-pearl 18s ease-in-out infinite; }
+  @keyframes pr-story-breathe { to { transform: scale(1.04); } }
+  @keyframes pr-story-sway { 0%, 42%, 100% { transform: rotate(0); } 22% { transform: rotate(1deg); } }
+  @keyframes pr-story-pearl { 0%, 70%, 100% { filter: brightness(1); } 80% { filter: brightness(1.16); } }
+}
+.pearl-reverie .pr-music {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem .75rem;
+  border: 1px solid #b39559;
+  border-radius: 2rem;
+  color: #382719;
+  background: linear-gradient(#faf5ec, #eadbc3);
+}
+.pr-music:active { transform: scale(.98); }
+.pr-music-wave { display: inline-flex; align-items: center; gap: 2px; height: .75rem; }
+.pr-music-wave i { width: 1px; height: 45%; background: #98753a; }
+.pr-music-wave i:nth-child(2) { height: 85%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pr-music[aria-pressed="true"] .pr-music-wave i { animation: pr-music-wave .8s ease-in-out infinite alternate; }
+  .pr-music[aria-pressed="true"] .pr-music-wave i:nth-child(2) { animation-delay: -.3s; }
+  .pr-music[aria-pressed="true"] .pr-music-wave i:nth-child(3) { animation-delay: -.55s; }
+  @keyframes pr-music-wave { from { transform: scaleY(.65); } to { transform: scaleY(1.25); } }
+}

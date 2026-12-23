@@ -18,6 +18,10 @@ const includedFeatures = [
 type DesignProductDetailsProps = { design: InvitationDesign }
 
 function DesignProductDetails({ design }: DesignProductDetailsProps) {
+  const stationeryDesign = design.slug === 'pearl-reverie' || design.slug === 'azure-heritage'
+  const features = stationeryDesign
+    ? includedFeatures.filter(({ label }) => label !== 'Prenup photo gallery')
+    : includedFeatures
   const relatedDesigns = invitationDesigns.filter((item) => item.id !== design.id)
 
   return (
@@ -89,7 +93,7 @@ function DesignProductDetails({ design }: DesignProductDetailsProps) {
             <p>Every detail is personalized for your day and brought together in one easy-to-share invitation.</p>
           </div>
           <ul className="product-feature-list">
-            {includedFeatures.map(({ icon: Icon, label }) => (
+            {features.map(({ icon: Icon, label }) => (
               <li key={label}>
                 <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
                 <span>{label}</span>
@@ -120,3 +124,4 @@ function DesignProductDetails({ design }: DesignProductDetailsProps) {
 }
 
 export default DesignProductDetails
+

@@ -11,6 +11,8 @@ export default {
     '/designs/timeless-ivory',
     '/designs/sage-garden',
     '/designs/midnight-elegance',
+    '/designs/pearl-reverie',
+    '/designs/azure-heritage',
     '/digital-wedding-invitations',
     '/wedding-rsvp',
     '/guides',
@@ -24,3 +26,4 @@ export default {
     '/privacy',
   ],
 } satisfies Config
+
