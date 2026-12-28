@@ -59,7 +59,11 @@ export function PearlCalendar() {
         {Array.from({ length: offset }, (_, i) => <span key={'empty-' + i} aria-hidden="true" />)}
         {Array.from({ length: days }, (_, i) => i + 1).map(d => <span className={d === day ? 'pr-wedding-day' : ''} key={d} aria-label={d === day ? `${d}, wedding day` : undefined}>
           {d}
-          {d === day && <img className="pr-date-ring" src={ring} alt="" />}
+          {d === day && <motion.img className="pr-date-ring" src={ring} alt=""
+            initial={reduced ? false : { opacity: .35, scale: .86 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: reduced ? 0 : .75, ease: 'easeOut' }} />}
         </span>)}
       </div>
     </motion.div>

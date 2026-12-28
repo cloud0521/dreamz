@@ -16,7 +16,11 @@ function frameOf(element: Element): Frame {
   const { left, top, width, height } = element.getBoundingClientRect()
   return { left, top, width, height }
 }
-export function KeepsakeGate({ onReveal, onEnter }: { onReveal: () => void; onEnter: () => void }) {
+export function KeepsakeGate({ onOpen, onReveal, onEnter }: {
+  onOpen: () => void
+  onReveal: () => void
+  onEnter: () => void
+}) {
   const envelope = useAnimationControls()
   const seal = useAnimationControls()
   const flap = useAnimationControls()
@@ -51,6 +55,7 @@ export function KeepsakeGate({ onReveal, onEnter }: { onReveal: () => void; onEn
   async function openInvitation() {
     if (started.current) return
     started.current = true
+    onOpen()
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { onEnter(); return }
     setOpening(true)
     onReveal()

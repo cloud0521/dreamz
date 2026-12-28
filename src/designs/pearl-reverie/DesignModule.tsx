@@ -1,3 +1,5 @@
+import { PearlNavigator } from './PearlNavigator'
+import { PearlClosing } from './PearlClosing'
 import { PearlGuestGuide } from './PearlGuestGuide'
 import { PearlEntourage } from './PearlEntourage'
 import { PearlAlbum } from './PearlAlbum'
@@ -5,10 +7,10 @@ import { PearlCalendar } from './PearlCalendar'
 import { PearlEditorialHero } from './PearlEditorialHero'
 import { PearlLoveStory } from './PearlLoveStory'
 import { KeepsakeGate } from './KeepsakeGate'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { DesignFontStylesheet } from '../../components/DesignFontStylesheet'
-import { sendPearlRsvp } from './rsvp'
+import { PearlRsvp } from './PearlRsvp'
 import { pearlWedding as wedding, principalSponsorPairs } from './wedding'
 import { PearlVenues } from './PearlVenues'
 import { PearlAttire } from './PearlAttire'
@@ -19,77 +21,44 @@ import './theme.css'
 const dateFormat = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', ...options }).format(new Date(date))
 
-function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const reduced = useReducedMotion()
-  return <motion.div className={className} initial={false} whileInView={reduced ? undefined : { opacity: [0.75, 1], y: [8, 0] }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: .7, ease: 'easeOut' }}>{children}</motion.div>
-}
-
-function ResponseLetter() {
-  const config = wedding.rsvp
-  const [names, setNames] = useState([''])
-  const [attendance, setAttendance] = useState('yes')
-  const [message, setMessage] = useState('')
-  const [website, setWebsite] = useState('')
-  const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
-  const [error, setError] = useState('')
-  const attempt = useRef<{ fingerprint: string; requestId: string } | null>(null)
-  const lock = useRef(false)
-  const eventId = typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('event') || ''
-  const demo = import.meta.env.VITE_DREAMZ_RSVP_DEMO || (!import.meta.env.VITE_DREAMZ_RSVP_INTEGRATION && !eventId)
-  async function submit(e: FormEvent) {
-    e.preventDefault()
-    if (lock.current) return
-    const clean = names.map(n => n.trim())
-    if (clean.some(n => !n) || new Set(clean.map(n => n.toLowerCase())).size !== clean.length) { setError('Please enter a unique full name for each guest.'); return }
-    lock.current = true
-    setState('sending'); setError('')
-    try {
-      if (!demo) await sendPearlRsvp(attempt, clean, attendance, message, website, eventId)
-      setState('sent')
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Unable to send your response. Please try again.')
-      setState('idle')
-    } finally { lock.current = false }
-  }
-  return <section className="pr-section pr-response" id="rsvp">
-    <div className="pr-letter">
-      <p className="pr-label">Response letter</p><h2>Kindly RSVP</h2><p>{config.intro}</p>
-      {state === 'sent' ? <div role="status"><h3>Thank you, {names[0]}.</h3><p>{attendance === 'yes' ? config.confirmation.accepted : config.confirmation.declined}</p>{demo && <small>Demo response only. No RSVP was sent.</small>}</div> :
-        <form onSubmit={submit} className="pr-form">
-          <input name="website" value={website} onChange={e => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" hidden />
-          <label>{config.attendanceLabel}<select value={attendance} onChange={e => setAttendance(e.target.value)}><option value="yes">Joyfully accept</option><option value="no">Regretfully decline</option></select></label>
-          {config.allowPlusOne && attendance === 'yes' && <label>{config.seatsLabel}<select value={names.length} onChange={e => setNames(Array.from({ length: Number(e.target.value) }, (_, i) => names[i] || ''))}>{Array.from({length: Math.min(5, config.defaultReservedSeats)}, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label>}
-          {names.map((name, i) => <label key={i}>{names.length === 1 ? config.nameLabel : `Guest ${i + 1} full name`}<input required maxLength={160} autoComplete={i === 0 ? 'name' : 'off'} placeholder={config.namePlaceholder} value={name} onChange={e => setNames(names.map((n, j) => i === j ? e.target.value : n))} /></label>)}
-          {config.allowGuestMessage && <label>{config.messageLabel}<textarea maxLength={2000} rows={4} placeholder={config.messagePlaceholder} value={message} onChange={e => setMessage(e.target.value)} /></label>}
-          <p className="pr-policy"><strong>{config.policyTitle}</strong><br />{config.policyText}</p>
-          {error && <p role="alert">{error}</p>}
-          <button className="pr-button" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : config.submitLabel}</button>
-        </form>}
-    </div>
-  </section>
-}
-
-function InvitationContent() {
+function InvitationContent({ opened }: { opened: boolean }) {
   const story = wedding.copy.story
+  const cards = [
+    <PearlEditorialHero key="announcement" date={dateFormat(wedding.identity.weddingDate, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} />,
+    <PearlCalendar key="countdown" />,
+    story && <PearlLoveStory key="story" story={story} photo={wedding.gallery[1]} />,
+    <PearlAlbum key="gallery" photos={wedding.gallery} />,
+    <PearlVenues key="venues" schedule={wedding.schedule} />,
+    <PearlEntourage key="entourage" members={wedding.entourage ?? []} sponsorPairs={principalSponsorPairs} />,
+    <PearlAttire key="attire" />,
+    <PearlGuestGuide key="notes" />,
+    <PearlRsvp key="rsvp" opened={opened} />,
+    <PearlClosing key="thank-you" />,
+  ]
   return <>
-    <PearlEditorialHero date={dateFormat(wedding.identity.weddingDate, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} />
-    <PearlCalendar />
-    {story && <PearlLoveStory story={story} photo={wedding.gallery[1]} />}
-    <PearlAlbum photos={wedding.gallery} />
-    <PearlVenues schedule={wedding.schedule} />
-    <PearlEntourage members={wedding.entourage ?? []} sponsorPairs={principalSponsorPairs} />
-    <PearlAttire />
-    <PearlGuestGuide />
-    <ResponseLetter />
-    <footer className="pr-closing" id="thank-you"><div className="pr-closing-photo">{wedding.gallery.at(-1)?.src && <img src={wedding.gallery.at(-1)?.src} alt={wedding.gallery.at(-1)?.alt || ''} loading="lazy" />}</div><Reveal><p className="pr-label">Thank you</p><h2>{wedding.copy.closingLine}</h2><p>{wedding.identity.coupleNames} · {wedding.opening.revealLine}</p><span className="pr-monogram">{wedding.identity.shortNames}</span><a className="pr-text-link" href="/designs">Back to DreamZ designs</a></Reveal></footer>
+    {cards.flatMap((card, index) => card ? [
+      ...(index > 0 ? [<PearlCardDivider key={`divider-${card.key}`} />] : []),
+      card,
+    ] : [])}
   </>
+}
+
+function PearlCardDivider() {
+  const reduced = useReducedMotion()
+  return <div className="pr-card-divider" aria-hidden="true">
+    <motion.span
+      initial={reduced ? false : { opacity: .3, scaleX: .4 }}
+      whileInView={{ opacity: 1, scaleX: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: reduced ? 0 : .8, ease: 'easeOut' }}
+    />
+  </div>
 }
 
 export default function PearlReverieModule() {
   const [stage, setStage] = useState<'verse' | 'envelope' | 'transition' | 'main'>('verse')
   const [leavingVerse, setLeavingVerse] = useState(false)
   const [playing, setPlaying] = useState(false)
-  const [pastHero, setPastHero] = useState(false)
   const audio = useRef<HTMLAudioElement>(null)
   const intro = useRef<HTMLElement>(null)
   const [introNeedsScroll, setIntroNeedsScroll] = useState(false)
@@ -145,24 +114,41 @@ export default function PearlReverieModule() {
     })
     return () => { elements.forEach((element, index) => { Object.assign(element.style, previous[index]) }) }
   }, [introActive, introNeedsScroll])
-useEffect(() => {
-    if (stage !== 'main' || !('IntersectionObserver' in window)) return
-    const hero = intro.current?.querySelector('.pr-cinematic')
-    if (!hero) return
-    const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting), { threshold: 0 })
-    observer.observe(hero)
-    return () => observer.disconnect()
-  }, [stage])
-  useEffect(() => { const player = audio.current; return () => { player?.pause() } }, [])
-  async function music() {
-    if (!audio.current) return
-    if (playing) { audio.current.pause(); setPlaying(false) }
-    else { try { await audio.current.play(); setPlaying(true) } catch { setPlaying(false) } }
+  const fadeFrame = useRef(0)
+  useEffect(() => {
+    const player = audio.current
+    return () => { cancelAnimationFrame(fadeFrame.current); player?.pause() }
+  }, [])
+
+  function startMusic(fade = false) {
+    const player = audio.current
+    if (!player || !player.paused) return
+    const targetVolume = player.volume
+    if (fade && !reduced) player.volume = targetVolume * .12
+    void player.play().then(() => {
+      if (!fade || reduced || player.paused) return
+      const startedAt = performance.now()
+      const rise = (now: number) => {
+        if (player.paused) { player.volume = targetVolume; return }
+        const progress = Math.min(1, (now - startedAt) / 1100)
+        player.volume = targetVolume * (.12 + .88 * progress)
+        if (progress < 1) fadeFrame.current = requestAnimationFrame(rise)
+      }
+      fadeFrame.current = requestAnimationFrame(rise)
+    }, () => {
+      player.volume = targetVolume
+      setPlaying(false)
+    })
+  }
+
+  function toggleMusic() {
+    if (audio.current?.paused) startMusic()
+    else audio.current?.pause()
   }
   const verseWords = wedding.opening.verse.trim().split(/\s+/)
   const verseEnd = verseWords.pop()
   return <main ref={intro} className={`pearl-reverie pr-root${introActive ? ' pr-intro-active' : ''}${introActive && introNeedsScroll ? ' pr-intro-overflow' : ''}`}>
-    {wedding.opening.musicSrc && <audio ref={audio} src={wedding.opening.musicSrc} loop preload="none" />}
+    {wedding.opening.musicSrc && <audio ref={audio} src={wedding.opening.musicSrc} loop preload="none" onPlaying={() => setPlaying(true)} onWaiting={() => setPlaying(false)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setPlaying(false)} />}
     {stage === 'verse' && <motion.section className="pr-verse" aria-label="Bible verse"
       animate={{ opacity: leavingVerse ? 0 : 1 }} transition={{ duration: reduced ? 0 : .35 }}
       onAnimationComplete={() => { if (leavingVerse) setStage('envelope') }}>
@@ -177,14 +163,9 @@ useEffect(() => {
         <p className="pr-scripture-reference">{wedding.opening.citation}</p>
       </div>
     </motion.section>}
-    {(stage === 'envelope' || stage === 'transition') && <KeepsakeGate onReveal={reveal} onEnter={enter} />} 
-    {(stage === 'transition' || stage === 'main') && <InvitationContent />}
-    {stage === 'main' && pastHero && wedding.opening.musicSrc && <button className="pr-music" type="button" onClick={music} aria-label={playing ? 'Pause background music' : 'Play background music'} aria-pressed={playing}>
-      <span className="pr-music-wave" aria-hidden="true"><i /><i /><i /></span>
-      <span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>
-      {playing ? 'Pause music' : 'Play music'}
-      <span className="pr-music-wave" aria-hidden="true"><i /><i /><i /></span>
-    </button>}
+    {(stage === 'envelope' || stage === 'transition') && <KeepsakeGate onOpen={() => startMusic(true)} onReveal={reveal} onEnter={enter} />}
+    {(stage === 'transition' || stage === 'main') && <InvitationContent opened={stage === 'main'} />}
+    {stage === 'main' && <PearlNavigator root={intro} playing={playing} hasMusic={Boolean(wedding.opening.musicSrc)} onToggleMusic={toggleMusic} />}
   </main>
 }
 

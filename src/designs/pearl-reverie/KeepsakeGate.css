@@ -197,9 +197,14 @@
 
 @media (min-width: 768px) and (orientation: landscape) {
   .pearl-reverie.pr-root .pr-envelope {
+    --envelope-width: min(72vw, 74dvh, 760px);
     grid-template-rows: max-content max-content max-content;
     align-content: center;
-    gap: clamp(1.25rem, 4dvh, 3rem);
+    row-gap: calc(clamp(.85rem, 3.3dvh, 2rem) + .65rem);
+  }
+  .pearl-reverie .pr-gate-title .pr-pearl-monogram {
+    width: clamp(6rem, 25dvh, 15rem);
+    height: auto;
   }
   .pearl-reverie .pr-keepsake-art { height: auto; }
   .pearl-reverie .pr-keepsake-action { margin-bottom: 0; }

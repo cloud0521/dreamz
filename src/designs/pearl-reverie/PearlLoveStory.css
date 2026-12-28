@@ -68,23 +68,3 @@
   @keyframes pr-story-sway { 0%, 42%, 100% { transform: rotate(0); } 22% { transform: rotate(1deg); } }
   @keyframes pr-story-pearl { 0%, 70%, 100% { filter: brightness(1); } 80% { filter: brightness(1.16); } }
 }
-.pearl-reverie .pr-music {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .45rem .75rem;
-  border: 1px solid #b39559;
-  border-radius: 2rem;
-  color: #382719;
-  background: linear-gradient(#faf5ec, #eadbc3);
-}
-.pr-music:active { transform: scale(.98); }
-.pr-music-wave { display: inline-flex; align-items: center; gap: 2px; height: .75rem; }
-.pr-music-wave i { width: 1px; height: 45%; background: #98753a; }
-.pr-music-wave i:nth-child(2) { height: 85%; }
-@media (prefers-reduced-motion: no-preference) {
-  .pr-music[aria-pressed="true"] .pr-music-wave i { animation: pr-music-wave .8s ease-in-out infinite alternate; }
-  .pr-music[aria-pressed="true"] .pr-music-wave i:nth-child(2) { animation-delay: -.3s; }
-  .pr-music[aria-pressed="true"] .pr-music-wave i:nth-child(3) { animation-delay: -.55s; }
-  @keyframes pr-music-wave { from { transform: scaleY(.65); } to { transform: scaleY(1.25); } }
-}

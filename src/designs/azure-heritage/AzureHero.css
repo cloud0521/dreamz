@@ -1,0 +1,245 @@
+.azure-folded-hero {
+  --hero-ivory: #f8f5ed;
+  --hero-navy: #142b4d;
+  --hero-gold: #a5854a;
+  --hero-upper-cut: clamp(2.6rem, 12vw, 5.4rem);
+  --hero-lower-cut: clamp(1.9rem, 8vw, 4rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(17rem, 1fr) auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: clip;
+  background: var(--hero-ivory);
+  color: var(--hero-navy);
+}
+
+/* The site's mobile page padding and heading rules also match invitation mains. */
+.stationery-invite:has(> .azure-folded-hero) {
+  padding-top: 0 !important;
+}
+
+.azure-folded-hero::before,
+.azure-hero-panel {
+  position: absolute;
+  background: var(--hero-ivory) var(--azure-hero-paper) center / cover no-repeat;
+  pointer-events: none;
+}
+
+.azure-folded-hero::before {
+  content: '';
+  inset: 0;
+  opacity: .52;
+}
+
+.azure-hero-panel::before,
+.azure-hero-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.azure-hero-upper {
+  grid-area: 1 / 1;
+  inset: 0 0 calc(-1 * var(--hero-upper-cut) - 1px);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--hero-upper-cut)), 0 100%);
+}
+
+.azure-hero-upper::before {
+  background: linear-gradient(165deg, #fffefa60 30%, #fffefa00 74%, #a38b6524);
+}
+
+.azure-hero-lower {
+  grid-area: 3 / 1;
+  inset: calc(-1 * var(--hero-lower-cut) - 1px) 0 0;
+  clip-path: polygon(0 var(--hero-lower-cut), 100% 0, 100% 100%, 0 100%);
+}
+
+.azure-hero-lower::before {
+  background: linear-gradient(170deg, #9b806329, #fffefa38 34%, transparent 58%);
+}
+
+.azure-hero-lower::after {
+  clip-path: polygon(0 0, 100% 0, 100% 21%, 0 57%);
+  background: linear-gradient(87deg, #eee6d240, #fffdf866 73%, #b4a28a1e);
+}
+
+.azure-hero-photo {
+  position: relative;
+  grid-area: 2 / 1;
+  min-width: 0;
+  z-index: 1;
+  clip-path: polygon(0 var(--hero-upper-cut), 100% 0, 100% calc(100% - var(--hero-lower-cut)), 0 100%);
+  background: #c9c4b2;
+}
+
+.azure-hero-photo::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(168deg, #26201420, transparent 22%, transparent 81%, #2620141c);
+}
+
+.azure-hero-photo img {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 51% 39%;
+  transform-origin: 50% 35%;
+}
+
+.azure-hero-title,
+.azure-hero-details {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.azure-hero-title {
+  grid-area: 1 / 1;
+  padding: clamp(2.4rem, 8vw, 5rem) 1.2rem .7rem clamp(1.65rem, 8.2vw, 6rem);
+}
+
+.azure-hero-announcement {
+  margin: 0 0 clamp(.6rem, 2vw, 1.2rem);
+  font-size: clamp(.62rem, 1.7vw, .76rem);
+  text-transform: uppercase;
+  letter-spacing: .25em;
+}
+
+.azure-hero-title h1 {
+  margin: 0;
+  font: 400 clamp(4.1rem, 19.6vw, 9rem)/.8 'Bodoni Moda', 'Bodoni MT', 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.065em;
+}
+
+#azure-hero-names {
+  font-size: clamp(4.1rem, 19.6vw, 9rem) !important;
+  line-height: .8 !important;
+}
+
+.azure-hero-title h1 > span { display: block; }
+
+.azure-hero-ampersand {
+  color: var(--hero-gold);
+  font-size: .48em;
+  font-style: italic;
+  vertical-align: .22em;
+}
+
+.azure-hero-title .azure-hero-second-name {
+  margin-top: .045em;
+  margin-inline-start: .62em;
+}
+
+.azure-hero-details {
+  grid-area: 3 / 1;
+  align-self: end;
+  display: grid;
+  justify-items: end;
+  gap: .43rem;
+  padding: clamp(1.2rem, 4vw, 2.2rem) clamp(1.25rem, 8.2vw, 5rem) max(4.2rem, calc(3.4rem + env(safe-area-inset-bottom)));
+  text-align: end;
+}
+
+.azure-hero-details time {
+  font: 400 clamp(1.08rem, 4.1vw, 1.75rem)/1.2 'Cormorant Garamond', Georgia, serif;
+}
+
+.azure-hero-next {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  color: var(--hero-navy);
+  font-size: .61rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  text-decoration-color: #a5854a80;
+  text-underline-offset: .35em;
+}
+
+.azure-hero-next span { display: flex; }
+.azure-hero-next:focus-visible { outline: 2px solid var(--hero-navy); outline-offset: 4px; }
+
+.azure-hero-botanical {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.azure-hero-botanical img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.azure-hero-botanical-upper {
+  top: -1px;
+  right: -1px;
+  width: clamp(7.4rem, 40vw, 18rem);
+}
+
+.azure-hero-botanical-upper img { transform-origin: top right; }
+
+.azure-hero-botanical-lower {
+  bottom: -1px;
+  left: -1px;
+  width: clamp(7rem, 36vw, 17rem);
+}
+
+.azure-hero-botanical-lower img { transform-origin: bottom left; }
+
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .azure-folded-hero {
+    --hero-upper-cut: clamp(4.5rem, 12vh, 9rem);
+    --hero-lower-cut: clamp(4rem, 11vh, 9rem);
+    grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+    grid-template-rows: minmax(12rem, 1fr) auto;
+    min-height: max(39rem, 100dvh);
+  }
+
+  .azure-hero-upper {
+    grid-area: 1 / 1 / 2 / -1;
+    inset: 0 0 auto;
+    height: clamp(11rem, 32vh, 25rem);
+    clip-path: polygon(0 0, 100% 0, 100% 28%, 0 100%);
+  }
+
+  .azure-hero-lower {
+    grid-area: 2 / 1 / 3 / -1;
+    inset: auto 0 0;
+    height: clamp(10rem, 32vh, 26rem);
+    clip-path: polygon(0 65%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .azure-hero-photo {
+    grid-area: 1 / 2 / -1 / -1;
+    margin-block: clamp(1.4rem, 6vh, 5rem) clamp(1.3rem, 3.5vh, 3rem);
+  }
+
+  .azure-hero-photo img { object-position: 50% 36%; }
+
+  .azure-hero-title {
+    align-self: center;
+    padding: clamp(1.5rem, 4vh, 3rem) 0 0 clamp(1.9rem, 5.5vw, 8rem);
+  }
+
+  #azure-hero-names { font-size: clamp(5.6rem, min(11vw, 18vh), 12.5rem) !important; }
+  .azure-hero-title .azure-hero-second-name { margin-inline-start: .49em; }
+
+  .azure-hero-details {
+    grid-area: 2 / 1;
+    justify-items: start;
+    padding: 0 .5rem clamp(4rem, 11vh, 8rem) clamp(4.7rem, 12vw, 13.5rem);
+    text-align: start;
+  }
+
+  .azure-hero-botanical-upper { width: clamp(10rem, 22vw, 24rem); }
+  .azure-hero-botanical-lower { width: clamp(9rem, min(19vw, 25vh), 19rem); }
+}

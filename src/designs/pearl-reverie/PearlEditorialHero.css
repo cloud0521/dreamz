@@ -84,7 +84,7 @@
   width: min(100%, 48rem);
   min-width: 0;
   text-align: center;
-  padding: 1rem max(1.25rem, env(safe-area-inset-right, 0px)) max(2.5rem, env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-left, 0px));
+  padding: 1rem max(1.25rem, env(safe-area-inset-right, 0px)) var(--pr-nav-clearance, max(2.5rem, env(safe-area-inset-bottom, 0px))) max(1.25rem, env(safe-area-inset-left, 0px));
 }
 
 .pearl-reverie .pr-hero-monogram {
@@ -148,7 +148,7 @@
   .pearl-reverie .pr-cinematic::after {
     background: linear-gradient(to bottom, transparent 30%, rgba(248,240,227,.08) 42%, rgba(248,240,227,.78) 61%, #f8f0e3 78%);
   }
-  .pearl-reverie .pr-cinematic-copy { padding-bottom: max(3rem, env(safe-area-inset-bottom, 0px)); }
+  .pearl-reverie .pr-cinematic-copy { padding-bottom: var(--pr-nav-clearance, max(3rem, env(safe-area-inset-bottom, 0px))); }
   .pearl-reverie .pr-botanical-tl { width: min(25vw, 26rem); }
   .pearl-reverie .pr-botanical-bl { width: min(28vw, 29rem); }
   .pearl-reverie .pr-botanical-br { width: min(25vw, 27rem); }

@@ -1,4 +1,5 @@
 import type { WeddingExperience } from '../timeless-ivory/src/types/wedding'
+import { motion, useReducedMotion } from 'framer-motion'
 import { DesignFontStylesheet } from '../../components/DesignFontStylesheet'
 import divider from './assets/entourage/entourage-infinity-divider.webp'
 import ribbon from './assets/entourage/heirloom-ribbon.webp'
@@ -16,6 +17,7 @@ export function PearlEntourage({ members, sponsorPairs }: {
   members: Entourage
   sponsorPairs: readonly (readonly string[])[]
 }) {
+  const reduced = useReducedMotion()
   if (!members.length) return null
   const configuredRoles = new Set(members.map(member => member.role))
   const roles = [...roleOrder.filter(role => configuredRoles.has(role)),
@@ -43,8 +45,12 @@ export function PearlEntourage({ members, sponsorPairs }: {
           const individuals = group.filter(member => !paired.has(member.id))
           const headingId = `pr-entourage-role-${index}`
 
-          return <section className={isSponsors ? 'pr-entourage-group pr-entourage-sponsors' : 'pr-entourage-group'}
-            key={role} aria-labelledby={headingId}>
+          return <motion.section className={isSponsors ? 'pr-entourage-group pr-entourage-sponsors' : 'pr-entourage-group'}
+            key={role} aria-labelledby={headingId}
+            initial={reduced ? false : { opacity: .55, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: .35 }}
+            transition={{ duration: reduced ? 0 : .65, ease: 'easeOut' }}>
             <h3 id={headingId}><span>{role}</span></h3>
             {pairs.length > 0 && <div className="pr-entourage-pairs">
               {pairs.map(pair => <ul key={pair[0].id} className="pr-entourage-names pr-entourage-pair">
@@ -55,7 +61,7 @@ export function PearlEntourage({ members, sponsorPairs }: {
             {individuals.length > 0 && <ul className="pr-entourage-names">
               {individuals.map(member => <li key={member.id}>{member.name}</li>)}
             </ul>}
-          </section>
+          </motion.section>
         })}
       </div>
       <footer className="pr-entourage-finish" aria-hidden="true">

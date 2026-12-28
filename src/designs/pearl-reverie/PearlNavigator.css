@@ -1,0 +1,95 @@
+.pearl-reverie:has(.pr-nav-dock) {
+  --pr-nav-clearance: calc(88px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: var(--pr-nav-clearance) !important;
+}
+.pearl-reverie:has(.pr-nav-dock) :is(button, a, input, textarea, select, summary):focus { scroll-margin-bottom: .5rem; }
+.pr-nav-dock {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  translate: -50% 0;
+  width: min(92vw, 420px);
+  pointer-events: none;
+}
+.pearl-reverie .pr-nav-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: clamp(3px, 1.45vw, 10px);
+  min-height: 60px;
+  padding: 5px clamp(6px, 3vw, 19px);
+  border: 3px double #b18345;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 48% 0%, #fffbef 10%, transparent 62%), linear-gradient(#fff3dc, #e9cda3);
+  box-shadow: inset 0 1px 2px #fffcf1, 0 5px 15px #4c2f1970, 0 1px 3px #6d45283d;
+  color: #462b19;
+  pointer-events: auto;
+}
+.pr-nav-pill::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  aspect-ratio: 1;
+  top: -5px;
+  left: calc(50% - 4px);
+  rotate: 45deg;
+  background: linear-gradient(135deg, #fce8bb, #b27f3e 70%);
+  border: 1px solid #a97334;
+  pointer-events: none;
+}
+.pearl-reverie .pr-nav-pill button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ac804e;
+  color: #613e20;
+  background: linear-gradient(#fff7e5, #efdabc);
+  box-shadow: inset 0 0 0 2px #fff3d9;
+}
+.pearl-reverie .pr-nav-pill button:disabled { opacity: .43; cursor: default; }
+.pearl-reverie .pr-nav-pill button:not(:disabled):active { transform: scale(.94); }
+.pearl-reverie .pr-nav-pill button:not(:disabled):hover { border-color: #8b592a; }
+.pearl-reverie .pr-nav-pill .pr-nav-music {
+  color: #fff7e5;
+  background: linear-gradient(#9a642d, #75451c);
+  box-shadow: inset 0 0 0 2px #edc88c, 0 1px 4px #57361661;
+}
+.pearl-reverie .pr-nav-pill .pr-nav-music[data-playing=true] { background: linear-gradient(#a67539, #794919); }
+.pr-nav-music > span { display: grid; place-items: center; }
+.pr-nav-counter {
+  flex: 0 0 3.15rem;
+  text-align: center;
+  white-space: nowrap;
+  font: 600 1rem/1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+.pr-nav-counter [aria-hidden] { color: #805b31; }
+.pr-nav-rule { width: 1px; height: 24px; background: linear-gradient(transparent, #ad7f49, transparent); }
+.pr-nav-note { flex: 0 0 15px; color: #78532a; }
+.pr-nav-equalizer { display: flex; align-items: center; gap: 2px; height: 16px; flex: 0 0 auto; }
+.pr-nav-equalizer i { width: 2px; height: 7px; border-radius: 1px; background: #8f632c; transform-origin: center; }
+.pr-nav-equalizer i:nth-child(2) { height: 11px; }
+.pr-nav-equalizer i:nth-child(3) { height: 13px; }
+.pr-nav-equalizer i:nth-child(4) { height: 8px; }
+.pr-nav-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 759px), (hover: none) {
+  .pr-nav-dock[data-editing=true] .pr-nav-pill { visibility: hidden; pointer-events: none; }
+}
+@media (min-width: 760px) {
+  .pr-nav-dock { width: 440px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pr-nav-pill button { transition: transform .18s ease, opacity .2s ease, border-color .2s ease; }
+  .pr-nav-pill::before { animation: pr-nav-metal 18s ease-in-out infinite; }
+  .pr-nav-equalizer[data-playing=true] i { animation: pr-nav-bars .82s ease-in-out infinite alternate; }
+  .pr-nav-equalizer[data-playing=true] i:nth-child(2) { animation-duration: .68s; animation-delay: -.3s; }
+  .pr-nav-equalizer[data-playing=true] i:nth-child(3) { animation-duration: 1s; animation-delay: -.55s; }
+  .pr-nav-equalizer[data-playing=true] i:nth-child(4) { animation-duration: .74s; animation-delay: -.42s; }
+  @keyframes pr-nav-bars { from { transform: scaleY(.53); } to { transform: scaleY(1.15); } }
+  @keyframes pr-nav-metal { 0%, 71%, 97%, 100% { filter: brightness(1); } 84% { filter: brightness(1.22); } }
+}

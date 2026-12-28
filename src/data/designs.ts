@@ -236,11 +236,14 @@ export const invitationDesigns: InvitationDesign[] = [
     shortDescription: 'Blush roses, pearl white, and champagne gold.',
     description: 'A soft floral wedding invitation with blush roses, pearl white, and delicate champagne accents.',
     theme: 'Floral Romance',
-    previewImage: '/design-assets/pearl-reverie/preview-1.svg',
+    previewImage: '/design-assets/pearl-reverie/preview-2.webp',
     galleryImages: [
-      { src: '/design-assets/pearl-reverie/preview-1.svg', alt: 'Pearl Reverie blush floral invitation for Eve and Ray', label: 'Invitation', width: 1024, height: 1536 },
-      { src: '/design-assets/pearl-reverie/preview-2.svg', alt: 'Pearl Reverie wedding day details', label: 'Wedding day', width: 1024, height: 1536 },
-      { src: '/design-assets/pearl-reverie/preview-3.svg', alt: 'Pearl Reverie RSVP stationery', label: 'RSVP', width: 1024, height: 1536 },
+      { src: '/design-assets/pearl-reverie/preview-1.webp', alt: 'Pearl Reverie scripture opening on ivory silk', label: 'Scripture', width: 453, height: 865 },
+      { src: '/design-assets/pearl-reverie/preview-2.webp', alt: 'Eve and Ray’s wedding announcement with their portrait and gold monogram', label: 'Wedding announcement', width: 453, height: 865 },
+      { src: '/design-assets/pearl-reverie/preview-3.webp', alt: 'Pearl Reverie wedding calendar and countdown', label: 'Calendar and countdown', width: 453, height: 865 },
+      { src: '/design-assets/pearl-reverie/preview-4.webp', alt: 'Captured Moments photo album with gold binding and thumbnails', label: 'Photo album', width: 453, height: 865 },
+      { src: '/design-assets/pearl-reverie/preview-5.webp', alt: 'Pearl Reverie Wedding Day ceremony and reception details', label: 'Wedding day', width: 453, height: 865 },
+      { src: '/design-assets/pearl-reverie/preview-6.webp', alt: 'Pearl Reverie Attire Guide with fashion illustrations and color swatches', label: 'Attire guide', width: 453, height: 865 },
     ],
     palette: [
       { name: 'Blush rose', value: '#D9A7AE' },

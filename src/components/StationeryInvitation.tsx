@@ -1,7 +1,21 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type ComponentType, type FormEvent } from 'react'
 import { ArrowDown, ArrowLeft, Music2, Pause, Play } from 'lucide-react'
 import { sendRsvp } from '../lib/stationery-rsvp'
 import './stationery-invitation.css'
+
+type OpeningReadiness = {
+  visible: boolean
+  heroReady: boolean
+  onReady: () => void
+}
+
+export type StationeryOpening = OpeningReadiness & {
+  date: string
+  dateLabel: string
+  opened: boolean
+  onBegin: () => void
+  onOpened: () => void
+}
 
 type StationeryProps = {
   slug: string
@@ -10,6 +24,9 @@ type StationeryProps = {
   dateLabel: string
   venue: string
   address: string
+  playMusicOnOpen?: boolean
+  Hero?: ComponentType<{ date: string; dateLabel: string }>
+  opening?: OpeningReadiness & { Component: ComponentType<StationeryOpening> }
 }
 
 function useCountdown(date: string) {
@@ -27,7 +44,7 @@ function useCountdown(date: string) {
   ] as const
 }
 
-export default function StationeryInvitation({ slug, names, date, dateLabel, venue, address }: StationeryProps) {
+export default function StationeryInvitation({ slug, names, date, dateLabel, venue, address, playMusicOnOpen = false, Hero, opening }: StationeryProps) {
   const [opened, setOpened] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [form, setForm] = useState({ name: '', attendance: 'yes', guests: '1', message: '' })
@@ -46,18 +63,26 @@ export default function StationeryInvitation({ slug, names, date, dateLabel, ven
   }, [])
 
   async function toggleMusic() {
-    if (!audio.current) return
-    if (playing) {
-      audio.current.pause()
-      setPlaying(false)
-    } else {
-      try {
-        await audio.current.play()
-        setPlaying(true)
-      } catch {
-        setPlaying(false)
-      }
+    const player = audio.current
+    if (!player) return
+    if (!player.paused) {
+      player.pause()
+      return
     }
+    try {
+      await player.play()
+    } catch {
+      setPlaying(!player.paused)
+    }
+  }
+
+  function beginOpening() {
+    if (playMusicOnOpen) void toggleMusic()
+  }
+
+  function finishOpening() {
+    setOpened(true)
+    window.scrollTo({ top: 0, behavior: opening ? 'instant' : 'auto' })
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -77,29 +102,40 @@ export default function StationeryInvitation({ slug, names, date, dateLabel, ven
 
   return (
     <main className="stationery-invite" style={{ '--stationery-art': `url("${art}")` } as React.CSSProperties}>
-      <audio ref={audio} loop preload="none" src="/shared/invitations/music-6050121ce9df9e7d0b182cb2.mp3" />
-      {!opened ? (
+      <audio ref={audio} loop preload="none" src="/shared/invitations/music-6050121ce9df9e7d0b182cb2.mp3" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      {opening && <opening.Component
+        date={date}
+        dateLabel={dateLabel}
+        opened={opened}
+        visible={opening.visible}
+        heroReady={opening.heroReady}
+        onReady={opening.onReady}
+        onBegin={beginOpening}
+        onOpened={finishOpening}
+      />}
+      {!opened && !opening && (
         <section className="stationery-cover" aria-label="Invitation opening">
           <div className="stationery-cover-content">
             <span className="stationery-kicker">Together with their families</span>
             <p className="stationery-names"><em>{names[0]}</em><span>&amp;</span><em>{names[1]}</em></p>
             <p className="stationery-date">{dateLabel}</p>
             <button type="button" className="stationery-button" onClick={() => {
-              setOpened(true)
-              window.scrollTo({ top: 0 })
+              beginOpening()
+              finishOpening()
             }}>Open the invitation <ArrowDown size={17} /></button>
           </div>
         </section>
-      ) : (
+      )}
+      {opened && (
         <>
-          <section className="stationery-intro">
+          {Hero ? <Hero date={date} dateLabel={dateLabel} /> : <section className="stationery-intro">
             <div className="stationery-cover-content">
               <span className="stationery-kicker">The wedding of</span>
               <h1 className="stationery-names"><em>{names[0]}</em><span>&amp;</span><em>{names[1]}</em></h1>
               <p className="stationery-date">{dateLabel}</p>
               <a className="stationery-button" href="#wedding-day">Wedding details <ArrowDown size={17} /></a>
             </div>
-          </section>
+          </section>}
           <section className="stationery-section" id="wedding-day">
             <span className="stationery-kicker">Save the date</span>
             <h2>The wedding day</h2>

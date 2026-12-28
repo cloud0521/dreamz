@@ -4,3 +4,138 @@
   --accent: #856437;
 }
 .azure-heritage-theme .stationery-names em { font-style: normal; }
+
+.azure-verse-active {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  container-type: size;
+}
+
+.azure-verse {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f6eee3;
+  color: #122d50;
+}
+
+.azure-verse-paper,
+.azure-verse-continue {
+  position: absolute;
+  inset: 0;
+}
+
+.azure-verse-paper {
+  background-position: center;
+  background-size: cover;
+}
+
+.azure-verse-continue {
+  z-index: 2;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.azure-verse-continue:focus-visible {
+  outline: 2px solid #856437;
+  outline-offset: -4px;
+}
+
+.azure-verse-landscape,
+.azure-verse-floral {
+  position: absolute;
+  pointer-events: none;
+}
+
+.azure-verse-landscape {
+  inset-inline: 0;
+  bottom: 0;
+  margin-inline: auto;
+  width: min(100%, 82cqh);
+  height: auto;
+}
+
+.azure-verse-floral {
+  top: -1px;
+  left: -1px;
+  width: clamp(6rem, min(57vw, 29cqh), 16rem);
+}
+
+.azure-verse-floral img,
+.azure-verse-composition img {
+  display: block;
+  height: auto;
+}
+
+.azure-verse-floral img {
+  width: 100%;
+  transform-origin: top left;
+}
+
+.azure-verse-composition {
+  position: absolute;
+  top: 44%;
+  inset-inline: 0;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: clamp(3px, 1.05cqh, 13px);
+  margin: 0;
+  padding-inline: 1rem;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.azure-verse-composition .azure-verse-upper {
+  width: clamp(4.5rem, min(39vw, 18cqh), 12rem);
+  margin-bottom: clamp(2px, 1cqh, 12px);
+}
+
+.azure-verse-words {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1rem, min(9.8vw, 5.75cqh), 4.25rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -.024em;
+  line-height: .99;
+}
+
+.azure-verse-composition .azure-verse-love {
+  width: clamp(6rem, min(69vw, 32cqh), 21rem);
+}
+
+.azure-verse-reference {
+  margin-top: clamp(1px, .6cqh, 8px);
+  font: 400 clamp(.55rem, min(3vw, 1.7cqh), .95rem)/1.4 Georgia, serif;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.azure-verse-composition .azure-verse-lower {
+  width: clamp(4.5rem, min(36vw, 16cqh), 10.5rem);
+}
+
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  .azure-verse-floral {
+    width: clamp(13rem, min(35vw, 42cqh), 32rem);
+  }
+
+  .azure-verse-composition {
+    top: 40%;
+  }
+
+  .azure-verse-landscape {
+    bottom: -2cqh;
+    width: min(96%, 88cqh, 78rem);
+    mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  }
+}
